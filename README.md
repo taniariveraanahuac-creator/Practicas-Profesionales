@@ -7,6 +7,7 @@ Coordinación: Mtra. Tania Rivera Lozano.
 ## Qué hace
 
 - **Programa:** horario de las 10 presentaciones con coffee break y avance de firmas por practicante.
+- **Practicantes (`#alumnos`):** horario para practicantes presenciales con buscador de nombre (su hora de llegada, cuándo conectar y cuándo expone), indicaciones (Airtame o HDMI + adaptador tipo C, entrar 10 min antes sin ruido, conectar durante la retroalimentación anterior, apoyo de Camila y Julia), mensaje de WhatsApp listo y flyer imprimible con QR.
 - **Evaluar:** rúbrica de 7 criterios y 4 niveles con letra grande y colores de alto contraste (el nivel elegido se rellena de color), botones **A− / A+** para ajustar el tamaño de letra, **Guardar avance** para terminar después, firma con folio, **Editar evaluación** después de firmar (con **Cancelar edición** para dejarla como estaba), avance automático al siguiente alumno y cambio de evaluador en un toque.
 - **Evaluador invitado:** el representante de cada empresa evalúa con su nombre y cargo desde su propio QR.
 - **Resultados:** tabla con las calificaciones firmadas y el promedio, exportable a Excel (.csv).
