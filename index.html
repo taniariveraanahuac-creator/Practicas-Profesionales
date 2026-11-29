@@ -853,7 +853,7 @@ label.f{font-size:15.5px;color:var(--ink)}
   #printBox.p-fl{padding:8mm}
   #printBox.p-rec .recon{margin:0;padding:8mm!important;background:#fff}
   #printBox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #printBox.p-rec .recon{width:100%;height:210mm;aspect-ratio:auto;box-shadow:none;border-radius:0;overflow:hidden;box-sizing:border-box;break-after:page;page-break-after:always}
+  #printBox.p-rec .recon{width:279.4mm;height:215.6mm;aspect-ratio:auto;box-shadow:none;border-radius:0;overflow:hidden;box-sizing:border-box;break-after:page;page-break-after:always}
   #printBox.p-rec .recon:last-child{break-after:auto;page-break-after:auto}
   #printBox.p-fl .flyer{box-shadow:none;max-width:none;zoom:.8}
 }
@@ -1573,7 +1573,7 @@ function viewRecon(){
     '<label class="f" for="recFecha">Fecha del reconocimiento</label><input type="text" id="recFecha" data-rec="fecha" value="'+esc(recFecha())+'">'+
     '<button class="btn primary" data-act="rec-print" data-v="one">'+ic('download',18)+'Descargar en PDF</button>'+
     '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Descargar todos en PDF ('+L.length+')</button>'+
-    '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, orientación horizontal. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
+    '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, tamaño <b>Carta</b>, márgenes <b>Ninguno</b> y activa <b>Gráficos de fondo</b>. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
     (miss?'<div class="notice">'+ic('info',18)+'<span>'+miss+(miss===1?' invitado aún no tiene':' invitados aún no tienen')+' nombre; se muestra «Representante de la empresa». Escríbelo en Representantes de empresa.</span></div>':'');
   return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recRender(cur):'')+'</div></div></div>'+recMailCard(L);
 }
