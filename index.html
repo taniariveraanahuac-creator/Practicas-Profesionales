@@ -857,6 +857,28 @@ label.f{font-size:15.5px;color:var(--ink)}
   #printBox.p-rec .recon:last-child{break-after:auto;page-break-after:auto}
   #printBox.p-fl .flyer{box-shadow:none;max-width:none;zoom:.8}
 }
+/* Reconocimiento vanguardista */
+.recon.rv{padding:0;display:grid;grid-template-columns:30% 70%;overflow:hidden;background:#fff}
+.rv-side{position:relative;background:#1b1613;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:4cqw 0 3cqw}
+.rv-shape{position:absolute;background:#e2570f}
+.rv-shape.a{width:42cqw;height:12cqw;left:-14cqw;bottom:16cqw;transform:rotate(-58deg);opacity:.95}
+.rv-shape.b{width:30cqw;height:3cqw;left:-6cqw;bottom:9cqw;transform:rotate(-58deg);background:#f0a04b}
+.rv-side img{position:relative;height:10cqw;width:auto;filter:drop-shadow(0 .4cqw 1cqw rgba(0,0,0,.4))}
+.rv-vert{position:relative;margin-top:3cqw;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-display);font-weight:800;font-size:4.4cqw;letter-spacing:.06em;text-transform:uppercase;line-height:1;color:#fff}
+.rv-year{position:relative;margin-top:auto;z-index:1;font-family:var(--f-display);font-weight:800;font-size:5cqw;line-height:1;color:transparent;-webkit-text-stroke:1.5px #f0a04b;background:#1b1613;padding:0 1cqw}
+.rv-main{position:relative;padding:4cqw 5cqw 3.4cqw;display:flex;flex-direction:column;border-top:1.4cqw solid #e2570f}
+.rv-top{display:flex;justify-content:space-between;gap:2cqw;font-size:1.35cqw;font-weight:700;color:#8a7d73;text-transform:uppercase;letter-spacing:.12em}
+.rv-kick{margin:4.4cqw 0 0;font-size:1.7cqw;font-weight:700;color:#e2570f;text-transform:uppercase;letter-spacing:.18em}
+.rv-name{margin:.8cqw 0 0;font-family:var(--f-display);font-weight:800;font-size:4.6cqw;line-height:1.02;color:#1d1d1f;text-wrap:balance}
+.rv-cargo{margin:1cqw 0 0;font-size:1.55cqw;color:#5b4f47;font-weight:600}
+.rv-bar{display:block;width:9cqw;height:.7cqw;background:#e2570f;margin:2.2cqw 0 0;border-radius:1cqw}
+.rv-text{margin:2.2cqw 0 0;font-size:1.75cqw;line-height:1.55;color:#2a221d;max-width:54cqw}
+.rv-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+.rv-date{display:flex;flex-direction:column;font-size:1.4cqw;color:#5b4f47;border-left:.5cqw solid #e2570f;padding-left:1.2cqw}.rv-date b{color:#1d1d1f;font-size:1.5cqw}
+.rv-sign{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:1.2cqw;line-height:1.35;color:#3a322d;max-width:30cqw}
+.rv-sign img{height:8cqw;width:auto;margin-bottom:-.6cqw;filter:contrast(1.6)}
+.rv-line{display:block;width:26cqw;border-top:1.5px solid #1d1d1f;margin-bottom:.5cqw}.rv-sign b{font-size:1.5cqw;color:#1d1d1f}
+#printBox.p-rec .recon.rv{padding:0!important}
 /* Reconocimientos */
 .recon{background:#fff;color:#1d1d1f;aspect-ratio:11/8.5;width:100%;padding:3.2%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 48px -20px rgba(27,22,19,.35);font-family:var(--f-body);container-type:inline-size}
 .rc-frame{height:100%;border:3px solid #e2570f;outline:1px solid #e2570f;outline-offset:-9px;border-radius:4px;padding:4cqw 6cqw 3cqw;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
@@ -1449,6 +1471,7 @@ function recList(){
     out.push({id:'in-'+s.id,n:nm||('Representante de '+emp),c:(g.gc||'').trim()||f.cargo||'Representante de la empresa',a:emp,kind:'Evaluador invitado · '+s.n.split(' ')[0]+' '+(s.n.split(' ')[1]||''),miss:!nm});});
   return out;
 }
+try{S.recStyle=localStorage.getItem('pp-recstyle')||'v';}catch(e){S.recStyle='v';}
 function recFecha(){return S.recFecha||'30 de noviembre de 2026';}
 function recHTML(r){
   var logo=AL_LOGO();
@@ -1459,25 +1482,38 @@ function recHTML(r){
    '<p class="rc-date">Cancún, Quintana Roo, a '+esc(recFecha())+'.</p>'+
    '<div class="rc-sign"><img src="'+SIG_TANIA+'" alt="Firma de la Mtra. Tania Rivera Lozano"><span class="rc-line"></span><b>Mtra. Tania Rivera Lozano</b><span>Coordinadora de la Licenciatura en Administración y Dirección de Empresas</span><span>Escuela Internacional de Negocios</span></div></div></article>';
 }
+function recHTMLv(r){
+  var logo=AL_LOGO(),sub=esc(r.c)+(r.a&&r.a!==r.n?' · '+esc(r.a):'');
+  return '<article class="recon rv"><div class="rv-side"><div class="rv-shape a"></div><div class="rv-shape b"></div>'+(logo?'<img src="'+logo+'" alt="Universidad Anáhuac">':'')+
+   '<div class="rv-vert">Reconocimiento</div><div class="rv-year">2026</div></div>'+
+   '<div class="rv-main"><div class="rv-top"><span>Universidad Anáhuac Cancún</span><span>Escuela Internacional de Negocios</span></div>'+
+   '<p class="rv-kick">Reconocimiento a</p><p class="rv-name">'+esc(r.n)+'</p><p class="rv-cargo">'+sub+'</p><span class="rv-bar"></span>'+
+   '<p class="rv-text">Por su valiosa colaboración en la evaluación de las <b>Presentaciones Finales de Prácticas Profesionales</b> de la Licenciatura en Administración y Dirección de Empresas. Su experiencia, tiempo y retroalimentación contribuyen a la formación de líderes que trascienden.</p>'+
+   '<div class="rv-foot"><div class="rv-date"><b>Cancún, Q. Roo</b><span>'+esc(recFecha())+'</span></div>'+
+   '<div class="rv-sign"><img src="'+SIG_TANIA+'" alt="Firma de la Mtra. Tania Rivera Lozano"><span class="rv-line"></span><b>Mtra. Tania Rivera Lozano</b><span>Coordinadora de la Licenciatura en Administración y Dirección de Empresas</span></div></div></div></article>';
+}
+function recRender(r){return S.recStyle==='c'?recHTML(r):recHTMLv(r);}
 function viewRecon(){
   var L=recList(),cur=L.filter(function(r){return r.id===S.recSel;})[0]||L[0];S.recSel=cur?cur.id:'';
   var miss=L.filter(function(r){return r.miss;}).length;
   var ctrl='<label class="f" for="recSel">Persona</label><select id="recSel" data-rec="sel">'+
     '<optgroup label="Jurado">'+L.filter(function(r){return r.id.indexOf('ev-')===0;}).map(function(r){return '<option value="'+r.id+'"'+(r.id===S.recSel?' selected':'')+'>'+esc(r.n)+'</option>';}).join('')+'</optgroup>'+
     '<optgroup label="Evaluadores invitados de empresa">'+L.filter(function(r){return r.id.indexOf('in-')===0;}).map(function(r){return '<option value="'+r.id+'"'+(r.id===S.recSel?' selected':'')+'>'+esc(r.n)+'</option>';}).join('')+'</optgroup></select>'+
+    '<span class="f">Diseño</span><div class="segs" role="group" aria-label="Diseño del reconocimiento"><button data-act="rec-style" data-v="v" aria-pressed="'+(S.recStyle!=='c')+'">'+ic('trend',18)+'Vanguardista</button><button data-act="rec-style" data-v="c" aria-pressed="'+(S.recStyle==='c')+'">'+ic('award',18)+'Clásico</button></div>'+
     '<label class="f" for="recFecha">Fecha del reconocimiento</label><input type="text" id="recFecha" data-rec="fecha" value="'+esc(recFecha())+'">'+
-    '<button class="btn primary" data-act="rec-print" data-v="one">'+ic('download',18)+'Imprimir o guardar en PDF</button>'+
-    '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Todos los reconocimientos ('+L.length+')</button>'+
+    '<button class="btn primary" data-act="rec-print" data-v="one">'+ic('download',18)+'Descargar en PDF</button>'+
+    '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Descargar todos en PDF ('+L.length+')</button>'+
     '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, orientación horizontal. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
     (miss?'<div class="notice">'+ic('info',18)+'<span>'+miss+(miss===1?' invitado aún no tiene':' invitados aún no tienen')+' nombre; se muestra «Representante de la empresa». Escríbelo en Representantes de empresa.</span></div>':'');
-  return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recHTML(cur):'')+'</div></div></div>';
+  return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recRender(cur):'')+'</div></div></div>';
 }
 app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.rec)return;
   if(t.dataset.rec==='sel'){S.recSel=t.value;render();}
   else if(t.dataset.rec==='fecha'){S.recFecha=t.value.trim()||'30 de noviembre de 2026';render();}});
 app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
   if(a==='rec-print'){if(!isCoord())return;var L=recList(),sel=b.dataset.v==='all'?L:L.filter(function(r){return r.id===S.recSel;});
-    printBox(sel.map(recHTML).join(''),'p-rec');}
+    printBox(sel.map(recRender).join(''),'p-rec');}
+  else if(a==='rec-style'){S.recStyle=b.dataset.v;try{localStorage.setItem('pp-recstyle',S.recStyle);}catch(x){}render();}
   else if(a==='gorec'){S.ltab='rec';S.tab='cartas';try{history.replaceState(null,'','#cartas');}catch(x){}render();window.scrollTo(0,0);}
 });
 
