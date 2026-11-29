@@ -1574,32 +1574,26 @@ async function recSendApi(r){
   return true;
 }
 app.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.rmkey){S.mailKey=t.value.trim();try{localStorage.setItem('pp-mailkey',S.mailKey);}catch(x){}}});
-app.addEventListener('click',async function(e){var b=e.target.closest('[data-act="rm-api"],[data-act="rm-all"],[data-act="rm-share"]');if(!b||b.disabled)return;var a=b.dataset.act,lbl=b.innerHTML;
-  var L=recList();
-  if(a==='rm-share'){var r=L.filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;b.disabled=true;b.textContent='Preparando…';
-    try{var d=await recPdf([r]);var f=new File([d.output('blob')],recFile(r),{type:'application/pdf'});await navigator.share({files:[f],title:recSubject(),text:recBody(r)});}catch(x){if(x&&x.name!=='AbortError')toast('No se pudo compartir: '+(x.message||x));}
-    finally{b.disabled=false;b.innerHTML=lbl;}return;}
-  var list=a==='rm-all'?L.filter(function(r){return !r.miss&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recMailOf(r));}):L.filter(function(x){return x.id===b.dataset.id;});
-  if(!list.length){toast('No hay correos capturados.');return;}
-  b.disabled=true;var n=0;
-  try{for(var i=0;i<list.length;i++){b.textContent='Enviando '+(i+1)+' de '+list.length+'…';if(!(await recSendApi(list[i])))break;n++;}
-    if(n)toast(n===1?'Correo enviado a '+list[0].full:'Se enviaron '+n+' correos con su reconocimiento');}
-  catch(x){toast('No se envió: '+(x.message||x));}
+app.addEventListener('click',async function(e){var b=e.target.closest('[data-act="rm-api"]');if(!b||b.disabled)return;var lbl=b.innerHTML;
+  var r=recList().filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;b.disabled=true;b.textContent='Preparando…';
+  try{var d=await recPdf([r]),f=new File([d.output('blob')],recFile(r),{type:'application/pdf'}),done=false;
+    if(canShareFiles()){try{await navigator.share({files:[f],title:recSubject(),text:'Para: '+recMailOf(r)+'\n\n'+recBody(r)});done=true;}catch(x){if(x&&x.name==='AbortError'){return;}}}
+    if(!done){d.save(recFile(r));location.href='mailto:'+encodeURIComponent(recMailOf(r)).replace(/%40/g,'@')+'?subject='+encodeURIComponent(recSubject())+'&body='+encodeURIComponent(recBody(r));toast('Se descargó su PDF: adjúntalo al correo que se abrió.');}
+    S.mailSent[r.id]=new Date().toISOString();try{localStorage.setItem('pp-mailsent',JSON.stringify(S.mailSent));}catch(x){}
+  }catch(x){toast('No se pudo preparar: '+(x.message||x));}
   finally{b.disabled=false;b.innerHTML=lbl;render();}
 });
 function recMailCard(L){
   var rows=L.filter(function(r){return !r.miss;}).map(function(r){var m=recMailOf(r),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m);
     return '<div class="rm-row'+(r.id===S.recSel?' on':'')+'"><div class="rm-who"><b>'+esc(r.full)+'</b><span>'+esc(r.kind)+'</span></div>'+
       '<input type="email" data-recmail="'+esc(r.id)+'" value="'+esc(m)+'" placeholder="correo@anahuac.mx" aria-label="Correo de '+esc(r.full)+'">'+
-      '<div class="rm-btns">'+(S.mailSent[r.id]?'<span class="pill ok">'+ic('check',13)+'Enviado</span>':'')+'<button class="btn primary sm" data-act="rm-api" data-id="'+esc(r.id)+'"'+(ok&&CLOUD.url?'':' disabled')+'>'+ic('mail',16)+'Enviar con PDF</button>'+
-      (canShareFiles()?'<button class="btn sm" data-act="rm-share" data-id="'+esc(r.id)+'">'+ic('ext',16)+'Compartir PDF</button>':'')+
-      '<button class="btn sm" data-act="rm-send" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Abrir en correo</button>'+
+      '<div class="rm-btns">'+(S.mailSent[r.id]?'<span class="pill ok">'+ic('check',13)+'Enviado</span>':'')+'<button class="btn primary sm" data-act="rm-api" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Enviar con PDF</button>'+
       '<button class="btn sm" data-act="rm-copy" data-id="'+esc(r.id)+'">'+ic('copy',16)+'Copiar</button>'+
       '<button class="btn sm" data-act="rm-pdf" data-id="'+esc(r.id)+'">'+ic('download',16)+'PDF</button></div></div>';}).join('');
   var cur=L.filter(function(r){return r.id===S.recSel;})[0];
   var prev=cur&&!cur.miss?'<details class="rm-prev"><summary>Ver mensaje para '+esc(cur.full)+'</summary><p class="small muted" style="margin:10px 0 4px"><b>Asunto:</b> '+esc(recSubject())+'</p><pre class="al-msg">'+esc(recBody(cur))+'</pre></details>':'';
-  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Correos de agradecimiento</h2><p class="muted small" style="margin:2px 0 0"><b>Enviar con PDF</b> manda el mensaje personalizado con su reconocimiento adjunto desde la plataforma. <b>Compartir PDF</b> abre Outlook u otra app con el archivo ya adjunto (si tu equipo lo permite).</p></div></div>'+
-    '<div class="rm-key"><label class="f" for="rmKey">Clave de envío</label><input type="password" id="rmKey" data-rmkey="1" value="'+esc(S.mailKey||'')+'" placeholder="La clave MAIL_KEY de tu Apps Script" autocomplete="off"><button class="btn dark" data-act="rm-all"'+(CLOUD.url?'':' disabled')+'>'+ic('mail',18)+'Enviar a todos con su PDF</button></div>'+(CLOUD.url?'':'<div class="notice">'+ic('info',18)+'<span>Para enviar con el PDF adjunto se necesita la nube (nube.json).</span></div>')+'<div class="rm-list">'+rows+'</div>'+prev+'</section>';
+  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Correos de agradecimiento</h2><p class="muted small" style="margin:2px 0 0"><b>Enviar con PDF</b> abre tu correo (Outlook, Mail o Gmail) con el mensaje personalizado y su reconocimiento en PDF. Si tu equipo no permite adjuntarlo solo, el PDF se descarga para que lo adjuntes.</p></div></div>'+
+    '<div class="rm-list">'+rows+'</div>'+prev+'</section>';
 }
 app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.recmail)return;S.recMail[t.dataset.recmail]=t.value.trim();try{localStorage.setItem('pp-recmail',JSON.stringify(S.recMail));}catch(x){}render();});
 app.addEventListener('click',function(e){var b=e.target.closest('[data-act^="rm-"]');if(!b||b.disabled)return;var a=b.dataset.act,r=recList().filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;
@@ -1664,9 +1658,10 @@ app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if
 
 function viewCartas(){
   var dis=S.dwn?'':' disabled';
-  if((S.ltab==='rec'||S.ltab==='recv')&&!isCoord())S.ltab='emp';
+  if(S.ltab==='recv')S.ltab='rec';
+  if(S.ltab==='rec'&&!isCoord())S.ltab='emp';
   S.recEv=S.ltab==='recv'?'cv':'pp';
-  var recBtn=isCoord()?'<button data-act="ltab" data-v="rec" aria-pressed="'+(S.ltab==='rec')+'">'+ic('award',18)+'Reconocimientos</button><button data-act="ltab" data-v="recv" aria-pressed="'+(S.ltab==='recv')+'">'+ic('award',18)+'Reconocimientos · Propuesta de mejora</button>':'';
+  var recBtn=isCoord()?'<button data-act="ltab" data-v="rec" aria-pressed="'+(S.ltab==='rec')+'">'+ic('award',18)+'Reconocimientos</button>':'';
   var segs='<div class="row"><div class="segs" role="group" aria-label="Tipo de carta"><button data-act="ltab" data-v="emp" aria-pressed="'+(S.ltab==='emp')+'">'+ic('building',18)+'Representantes de empresa</button><button data-act="ltab" data-v="eva" aria-pressed="'+(S.ltab==='eva')+'">'+ic('award',18)+'Evaluadores invitados</button>'+recBtn+'</div></div>';
   if(S.ltab==='rec'||S.ltab==='recv')return '<div class="stack">'+segs+(S.ltab==='recv'?'<div class="notice" style="background:var(--accent-soft);color:var(--ink)">'+ic('info',18)+'<span><b>Evaluación final · Propuesta de mejora empresarial</b> (Introducción a la Empresa, ADM1401). Reconocimientos para las evaluadoras invitadas, con fecha del 4 de diciembre de 2026.</span></div>':'')+viewRecon()+'</div>';
   var ctrl;
