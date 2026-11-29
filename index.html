@@ -838,33 +838,35 @@ label.f{font-size:15.5px;color:var(--ink)}
 .al-mine{margin-top:16px;padding:18px;border-radius:var(--r);background:var(--accent-soft);border:2px solid var(--accent)}
 .al-mine-h{display:flex;flex-direction:column;gap:2px}.al-mine-h b{font-family:var(--f-display);font-size:clamp(30px,6vw,42px);line-height:1.05;color:var(--accent-deep)}
 .slot.al-me{background:var(--accent-soft);box-shadow:inset 5px 0 0 var(--accent)}
-.al-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
-.al-rule{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface2)}
-.al-rule .badge{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--gold)}
-.al-rule b{display:block;font-size:16px}.al-rule p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.al-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.al-rule{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:#1d1d1f;--ink:#1d1d1f}
+.al-rule .badge{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--gold)}
+.al-rule b{display:block;font-size:19px;line-height:1.25}.al-rule p{margin:4px 0 0;color:var(--ink);font-size:17px;line-height:1.5}
 .al-msg{white-space:pre-wrap;font:14.5px/1.5 var(--f-body);background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin:16px 0 0;max-height:340px;overflow:auto}
 .al-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.flyer{background:linear-gradient(160deg,var(--hero-a),var(--hero-b));color:#fbf6f1;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);max-width:820px;width:100%;margin:0 auto;border-bottom:10px solid #e2570f}
-.fl-top{padding:30px 32px 22px;border-bottom:1px solid rgba(255,240,228,.12)}
-.fl-brand{font-size:13px;font-weight:600;color:#ffb27f}
-.flyer h2{font-family:var(--f-display);font-size:clamp(34px,6vw,54px);line-height:1;margin:8px 0 6px;color:#fff}
-.fl-sub{margin:0;color:#d9cbbf;font-size:16px}
-.fl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fl-chips span{display:inline-flex;align-items:center;gap:6px;background:#e2570f;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
-.fl-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;padding:22px 32px}
+.flyer{background:#fff;color:#1d1d1f;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);max-width:860px;width:100%;margin:0 auto;border:1px solid #e7dfd8;border-top:12px solid #e2570f;border-bottom:12px solid #e2570f}
+.fl-top{padding:26px 34px 22px;border-bottom:2px solid #f1e7df}
+.fl-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}.fl-logo img{height:58px;width:auto;display:block}
+.fl-logo span{font-family:var(--f-display);font-size:22px;line-height:1;color:#1d1d1f}.fl-logo b{color:#e2570f}
+.fl-brand{font-size:14px;font-weight:600;color:#b8430a}
+.flyer h2{font-family:var(--f-display);font-size:clamp(36px,6vw,56px);line-height:1;margin:6px 0 6px;color:#1d1d1f}
+.fl-sub{margin:0;color:#5b4f47;font-size:17px}
+.fl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fl-chips span{display:inline-flex;align-items:center;gap:6px;background:#e2570f;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
+.fl-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;padding:22px 34px}
 .fl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.fl-list li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid rgba(255,240,228,.10);align-items:baseline}
+.fl-list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #eee5de;align-items:baseline}
 .fl-list li:first-child{border-top:0}
-.fl-list b{font-family:var(--f-display);font-size:22px;color:#ffb27f;font-variant-numeric:tabular-nums}
-.fl-list span{font-weight:600;font-size:15.5px;line-height:1.3}.fl-list small{display:block;font-weight:400;color:#bfb1a6;font-size:13px}
-.fl-list li.fb b{color:#bfb1a6;font-size:18px}.fl-list li.fb span{color:#bfb1a6;font-weight:500}
-.fl-side{display:flex;flex-direction:column;gap:14px}
-.fl-rule{background:#e2570f;border-radius:14px;padding:14px 16px}.fl-rule b{display:block;font-family:var(--f-display);font-size:34px;line-height:1}.fl-rule span{font-size:14px}
-.fl-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.35}
-.fl-tips li{display:flex;gap:9px;align-items:flex-start}.fl-tips .ic{flex:none;color:#ffb27f;margin-top:1px}
-.fl-qr{display:flex;align-items:center;gap:12px;background:#fff;color:#1d1d1f;border-radius:14px;padding:10px;font-weight:600;font-size:14px}
-.fl-qr .qrbox{position:relative;width:96px;height:96px;flex:none}.fl-qr .qrbox svg{width:100%;height:100%;display:block}
-.fl-foot{margin:0;padding:0 32px 22px;color:#bfb1a6;font-size:13px}
-@media(max-width:640px){.fl-body{grid-template-columns:minmax(0,1fr);padding:18px}.fl-top{padding:22px 18px 18px}.fl-foot{padding:0 18px 18px}}
+.fl-list b{font-family:var(--f-display);font-size:22px;color:#e2570f;font-variant-numeric:tabular-nums}
+.fl-list span{font-weight:600;font-size:15.5px;line-height:1.3}.fl-list small{display:block;font-weight:400;color:#6b5f57;font-size:13px}
+.fl-list li.fb b{color:#8a7d73;font-size:18px}.fl-list li.fb span{color:#6b5f57;font-weight:500}
+.fl-side{display:flex;flex-direction:column;gap:16px}
+.fl-rule{background:#e2570f;color:#fff;border-radius:14px;padding:16px 18px}.fl-rule b{display:block;font-family:var(--f-display);font-size:40px;line-height:1}.fl-rule span{font-size:16px;font-weight:600}
+.fl-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px;font-weight:600;line-height:1.3}
+.fl-tips li{display:flex;gap:12px;align-items:flex-start}.fl-tips .ic{flex:none;width:26px;height:26px;color:#e2570f;margin-top:0}
+.fl-qr{display:flex;align-items:center;gap:14px;background:#fdebdf;color:#1d1d1f;border-radius:14px;padding:12px;font-weight:700;font-size:16px}
+.fl-qr .qrbox{position:relative;width:110px;height:110px;flex:none;background:#fff;border-radius:8px;padding:4px}.fl-qr .qrbox svg{width:100%;height:100%;display:block}
+.fl-foot{margin:0;padding:0 34px 22px;color:#6b5f57;font-size:14px}
+@media(max-width:640px){.fl-body{grid-template-columns:minmax(0,1fr);padding:18px}.fl-top{padding:20px 18px 18px}.fl-foot{padding:0 18px 18px}.fl-tips{font-size:17px}}
 @media print{
   body.pf *{visibility:hidden}
   body.pf #flyer,body.pf #flyer *{visibility:visible}
@@ -970,7 +972,7 @@ var ST=[
  {id:'luciana',n:'Luciana Natalia Gonzáles Hevia y Vaca',e:'Lox Intercaribe, S.A. de C.V.',d:'2026-11-23',h:'09:00',h0:'09:00'},
  {id:'camila',n:'Camila Juliethe Ojeda Rodríguez',e:'Diana Arozqueta Noyola',rep:'Diana Arozqueta Noyola',d:'2026-11-23',h:'09:20',h0:'09:20'},
  {id:'allison',n:'Allison Olán Chiapas',e:'Heaton k.s.',d:'2026-11-23',h:'09:40',h0:'09:40'},
- {id:'bruno',n:'Bruno Salcedo Montes',e:'Back Ultra, S.A. de C.V.',d:'2026-11-23',h:'10:20',h0:'10:20'},
+ {id:'bruno',n:'Bruno Salcedo Montes',e:'Back Ultra, S.A. de C.V.',d:'2026-11-23',h:'08:20',h0:'10:20'},
  {id:'karime',n:'Karime Solís De la Torre',e:'Empresa por confirmar',d:'2026-11-23',h:'10:40',h0:'10:40'},
  {id:'jean',n:'Jean Maximiliano Yáñez Olmos',e:'Empresa por confirmar',d:'2026-11-23',h:'11:00',h0:'11:00'},
  {id:'christopher',n:'Christopher Álvarez Beaulieu',e:'WHAT TO DO IN, S.A. DE C.V.',d:'2026-11-23',h:'11:20',h0:'11:20'},
@@ -1960,6 +1962,7 @@ function viewAlumnos(){
     '<section class="card"><div class="sec-h"><span class="badge">'+ic('info',20)+'</span><h2>Indicaciones</h2></div>'+rules+'</section>'+
     share+alFlyer()+'</div>';
 }
+function AL_LOGO(){var m=document.getElementById('aMark');return m&&m.getAttribute('src')||'';}
 function alFlyer(){
   var f=ST[0],days={};ST.forEach(function(s){days[s.d]=1;});
   var fecha=Object.keys(days).map(function(d){return cap(dayLabel(d));}).join(' · ');
@@ -1967,7 +1970,7 @@ function alFlyer(){
   ST.forEach(function(s){if(!done&&s.h>=S.sched.cs&&f.h<S.sched.cs){rows+='<li class="fb"><b>'+esc(S.sched.cs)+'</b><span>Coffee break</span></li>';done=true;}
     rows+='<li><b>'+esc(s.h)+'</b><span>'+esc(s.n)+'<small>'+esc(s.e)+'</small></span></li>';});
   var last=ST[ST.length-1];rows+='<li class="fb"><b>'+esc(addMin(last.h,20))+'</b><span>Retroalimentación final y cierre</span></li>';
-  return '<section class="flyer" id="flyer" aria-label="Flyer de horarios"><div class="fl-top"><span class="fl-brand">Anáhuac Cancún · Escuela Internacional de Negocios</span>'+
+  return '<section class="flyer" id="flyer" aria-label="Flyer de horarios"><div class="fl-top"><div class="fl-logo">'+(AL_LOGO()?'<img src="'+AL_LOGO()+'" alt="Universidad Anáhuac">':'')+'<span><b>Anáhuac</b> Cancún</span></div><span class="fl-brand">Anáhuac Cancún · Escuela Internacional de Negocios</span>'+
     '<h2>Prácticas Profesionales</h2><p class="fl-sub">Presentaciones finales · Administración y Dirección de Empresas</p>'+
     '<div class="fl-chips"><span>'+ic('calendar',16)+esc(fecha)+'</span><span>'+ic('pin',16)+esc(S.sched.venue)+'</span><span>'+ic('users',16)+'Presencial</span></div></div>'+
     '<div class="fl-body"><ol class="fl-list">'+rows+'</ol><div class="fl-side"><div class="fl-rule"><b>10 + 10</b><span>min de exposición y de retroalimentación</span></div>'+
