@@ -832,6 +832,12 @@ label.f{font-size:15.5px;color:var(--ink)}
 .fixhint{font-size:14.5px;color:var(--gold);font-weight:600}
 /* ===== Niveles en la paleta de la página (naranja Anáhuac) ===== */
 :root,:root[data-theme="light"],:root[data-theme="dark"]{--l0:#ff6a1f;--l1:#ff9a52;--l2:#ffc48a;--l3:#a89385}
+.tmbox,.tmbox *{letter-spacing:normal;font-family:var(--f-body)}
+.tmbox{margin:0;padding:16px 18px;border-radius:var(--r);background:#eef1fb;border:2px solid #5b5fc7;color:#1d1d1f;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.tmbox .tm-h{display:flex;gap:10px;align-items:center;flex:1 1 100%;color:#3b3f9e;font-size:17px}
+.tmbox .btn.primary{background:#5b5fc7;border-color:#5b5fc7}.tmbox p{margin:0;color:#1d1d1f}
+.al-mine .tmbox{margin-top:12px}
+.fl-tm{font-style:normal;font-weight:700;color:#5b5fc7}
 /* Practicantes presenciales */
 .al-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;font-weight:600}
 .al-find select{flex:1 1 260px;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--surface2);color:var(--ink)}
@@ -967,16 +973,16 @@ var EVALS=[
 ];
 /* d: fecha, h: hora de inicio vigente, h0: hora del programa original */
 var ST=[
- {id:'adriana',n:'Adriana Aldana Día',e:'Instituto Municipal de Desarrollo Administrativo e Innovación',d:'2026-11-23',h:'08:00',h0:'08:00'},
- {id:'zeltzin',n:'Zeltzin García Bolaños',e:'Caribe Bienes Raíces, S.A. de C.V.',d:'2026-11-23',h:'08:40',h0:'08:40'},
- {id:'luciana',n:'Luciana Natalia Gonzáles Hevia y Vaca',e:'Lox Intercaribe, S.A. de C.V.',d:'2026-11-23',h:'09:00',h0:'09:00'},
- {id:'camila',n:'Camila Juliethe Ojeda Rodríguez',e:'Diana Arozqueta Noyola',rep:'Diana Arozqueta Noyola',d:'2026-11-23',h:'09:20',h0:'09:20'},
- {id:'allison',n:'Allison Olán Chiapas',e:'Heaton k.s.',d:'2026-11-23',h:'09:40',h0:'09:40'},
- {id:'bruno',n:'Bruno Salcedo Montes',e:'Back Ultra, S.A. de C.V.',d:'2026-11-23',h:'08:20',h0:'10:20'},
- {id:'karime',n:'Karime Solís De la Torre',e:'Empresa por confirmar',d:'2026-11-23',h:'10:40',h0:'10:40'},
- {id:'jean',n:'Jean Maximiliano Yáñez Olmos',e:'Empresa por confirmar',d:'2026-11-23',h:'11:00',h0:'11:00'},
- {id:'christopher',n:'Christopher Álvarez Beaulieu',e:'WHAT TO DO IN, S.A. DE C.V.',d:'2026-11-23',h:'11:20',h0:'11:20'},
- {id:'fernanda',n:'Fernanda Blas Lima',e:'Plaza Nader, A.C.',d:'2026-11-23',h:'12:00',h0:'08:20'}
+ {id:'adriana',n:'Adriana Aldana Día',e:'Instituto Municipal de Desarrollo Administrativo e Innovación',d:'2026-11-30',h:'08:00',h0:'08:00'},
+ {id:'zeltzin',n:'Zeltzin García Bolaños',e:'Caribe Bienes Raíces, S.A. de C.V.',d:'2026-11-30',h:'08:40',h0:'08:40'},
+ {id:'luciana',n:'Luciana Natalia Gonzáles Hevia y Vaca',e:'Lox Intercaribe, S.A. de C.V.',d:'2026-11-30',h:'09:00',h0:'09:00'},
+ {id:'camila',n:'Camila Juliethe Ojeda Rodríguez',e:'Diana Arozqueta Noyola',rep:'Diana Arozqueta Noyola',d:'2026-11-30',h:'09:20',h0:'09:20'},
+ {id:'allison',n:'Allison Olán Chiapas',e:'Heaton k.s.',d:'2026-11-30',h:'09:40',h0:'09:40'},
+ {id:'bruno',n:'Bruno Salcedo Montes',e:'Back Ultra, S.A. de C.V.',d:'2026-11-30',h:'08:20',h0:'10:20'},
+ {id:'karime',n:'Karime Solís De la Torre',e:'Empresa por confirmar',d:'2026-11-30',h:'10:40',h0:'10:40'},
+ {id:'jean',n:'Jean Maximiliano Yáñez Olmos',e:'Empresa por confirmar',d:'2026-11-30',h:'11:00',h0:'11:00'},
+ {id:'christopher',n:'Christopher Álvarez Beaulieu',e:'WHAT TO DO IN, S.A. DE C.V.',tm:{u:'https://teams.microsoft.com/meet/2906856762321032?p=Owuf8JeuLrhnovzu98',id:'290 685 676 232 103 2',pc:'Ua7kD3SH'},d:'2026-11-30',h:'11:20',h0:'11:20'},
+ {id:'fernanda',n:'Fernanda Blas Lima',e:'Plaza Nader, A.C.',d:'2026-11-30',h:'12:00',h0:'08:20'}
 ];
 ST.forEach(function(s){s.d0=s.d;s.dd=s.d;s.hd=s.h;});
 var ST_BASE=JSON.parse(JSON.stringify(ST)),EV_BASE=JSON.parse(JSON.stringify(EVALS)),CR_BASE=JSON.parse(JSON.stringify(CRIT));
@@ -1177,7 +1183,7 @@ function viewPrograma(){
     return '<div class="slot'+(movedS(s)?' moved':'')+'"><div class="t"><span>'+esc(tx(s))+'</span><small>'+ic('clock',13)+'Retroalimentación '+esc(fx(s))+'</small></div>'+
       '<span class="av">'+esc(ini(s.n))+'</span>'+
       '<div class="who"><b>'+esc(s.n)+'</b><span>'+ic('building',15)+'<span>'+esc(s.e)+'</span></span></div>'+
-      '<div><span class="sigpill'+(n>=CORE&&CORE?' done':'')+'"><span class="sg">'+ic(n>=CORE&&CORE?'check':'pen',14)+n+' de '+NEV+' firmas</span><span class="meter" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(n/NEV*100))+'%"></i></span></span>'+(movedS(s)?' <span class="pill acc">Horario modificado</span>':'')+'</div></div>';
+      '<div><span class="sigpill'+(n>=CORE&&CORE?' done':'')+'"><span class="sg">'+ic(n>=CORE&&CORE?'check':'pen',14)+n+' de '+NEV+' firmas</span><span class="meter" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(n/NEV*100))+'%"></i></span></span>'+(movedS(s)?' <span class="pill acc">Horario modificado</span>':'')+tmPill(s)+'</div></div>';
   }
   var days=[];ST.forEach(function(s){var g=days.filter(function(x){return x.d===s.d;})[0];if(!g){g={d:s.d,list:[]};days.push(g);}g.list.push(s);});
   var cards=days.map(function(g){
@@ -1272,7 +1278,7 @@ function viewEvaluar(){
    '<div class="evgrid"><aside class="card stlist" aria-label="Practicantes">'+list+'</aside><div class="stack" style="min-width:0">'+
    '<div class="stsel">'+sel+'</div>'+evnav+
    '<div class="sticky-score"><div style="min-width:0"><h2>'+esc(s.n)+'</h2><span class="muted small">'+esc(s.e)+' · '+sdate(s.d)+' · '+s.h+' h</span></div><div class="big num">'+fmt(tot)+'<small> / 100</small><span class="band">'+(ok?band(tot):'En curso')+'</span></div></div>'+
-   gcard+crit+
+   tmBox(s)+gcard+crit+
    '<section class="card stack"><label class="f" for="note">Comentarios para el practicante (opcional)</label><textarea id="note" data-note="1"'+' placeholder="Fortalezas, áreas de oportunidad, recomendaciones">'+esc(ev.note||'')+'</textarea>'+sign+
    '<div class="row" style="justify-content:flex-end"><button class="btn" data-act="pick" data-sid="'+nxt.id+'">Siguiente: '+esc(nxt.n.split(' ')[0])+ic('arrow',18)+'</button></div></section>'+
    '</div></div>'+mbar+'</div>';
@@ -1923,6 +1929,7 @@ function alMsg(){
   '3. *El tiempo es crucial:* pueden ingresar *10 minutos antes* de su hora, *sin hacer ruido*.\n'+
   '4. Mientras el jurado da *retroalimentación* al compañero anterior, entren en silencio y *conecten su computadora* con su presentación, *sin interrumpir*.\n'+
   '5. Estarán dos asistentes de apoyo, *Camila y Julia*, para ayudarles.\n\n'+
+  ST.filter(function(x){return x.tm;}).map(function(x){return '*'+x.n+'* presenta *en línea por Microsoft Teams* a las '+x.h+' h:\n'+x.tm.u+'\nId. de reunión: '+x.tm.id+' · Código de acceso: '+x.tm.pc+'\n\n';}).join('')+
   'Vestimenta formal de negocios. ¡Mucho éxito!\nMtra. Tania Rivera Lozano · Coordinación ADE';
 }
 var AL_RULES=[
@@ -1933,11 +1940,17 @@ var AL_RULES=[
   ['chat','Conecta durante la retroalimentación','Mientras el jurado retroalimenta al compañero anterior, conecta tu computadora con tu presentación sin hacer ruido.'],
   ['users','Camila y Julia te apoyan','Dos asistentes de apoyo estarán en el lugar para ayudarte con la conexión y el acceso.']
 ];
+function tmBox(s,big){if(!s||!s.tm)return '';var t=s.tm;
+  return '<div class="tmbox'+(big?' big':'')+'"><div class="tm-h">'+ic('present',20)+'<b>'+esc(s.n.split(' ')[0])+' presenta en línea por Microsoft Teams</b></div>'+
+  '<a class="btn primary" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+ic('ext',18)+'Unirse a la reunión</a>'+
+  '<p class="small">Id. de reunión: <b class="num">'+esc(t.id)+'</b> · Código de acceso: <b>'+esc(t.pc)+'</b></p></div>';}
+function tmPill(s){return s&&s.tm?' <a class="pill acc" href="'+esc(s.tm.u)+'" target="_blank" rel="noopener">'+ic('present',13)+'En línea · Teams</a>':'';}
 function viewAlumnos(){
   var me=stById(S.alMe||'');
   var opts='<option value="">Elige tu nombre…</option>'+ST.map(function(s){return '<option value="'+esc(s.id)+'"'+(me&&me.id===s.id?' selected':'')+'>'+esc(s.n)+'</option>';}).join('');
   var mine='';
-  if(me){var p=alPrev(me),ar=addMin(me.h,-10);
+  if(me&&me.tm){mine='<div class="al-mine" aria-live="polite"><div class="al-mine-h"><span>'+esc(me.n.split(' ')[0])+', tu turno es a las</span><b>'+esc(me.h)+' h</b><span class="muted small">'+esc(cap(dayLabel(me.d)))+' · en línea</span></div>'+tmBox(me,true)+'<p class="small" style="margin:10px 0 0">Conéctate 10 minutos antes ('+esc(addMin(me.h,-10))+' h) con cámara, micrófono y tu presentación lista para compartir pantalla. Expones de <b>'+esc(tx(me))+' h</b> y recibes retroalimentación de <b>'+esc(fx(me))+' h</b>.</p></div>';}
+  else if(me){var p=alPrev(me),ar=addMin(me.h,-10);
     mine='<div class="al-mine" aria-live="polite"><div class="al-mine-h"><span>'+esc(me.n.split(' ')[0])+', tu turno es a las</span><b>'+esc(me.h)+' h</b><span class="muted small">'+esc(cap(dayLabel(me.d)))+' · '+esc(S.sched.venue)+'</span></div>'+
     '<ol class="gsteps"><li><span class="gn num">1</span><span>Entra en silencio a las <b>'+esc(ar)+' h</b>.</span></li>'+
     '<li><span class="gn num">2</span><span>'+(p?'Conecta tu computadora durante la retroalimentación de <b>'+esc(p.n.split(' ')[0])+'</b> ('+esc(ar)+' – '+esc(me.h)+' h), sin interrumpir.':'Conecta tu computadora en cuanto llegues, en silencio.')+'</span></li>'+
@@ -1948,7 +1961,7 @@ function viewAlumnos(){
     g.list.forEach(function(s){
       if(!done&&s.h>=S.sched.cs&&first.h<S.sched.cs){rows+=brk(esc(S.sched.cs+' – '+S.sched.ce),'coffee','Coffee break');done=true;}
       rows+='<div class="slot'+(me&&me.id===s.id?' al-me':'')+'"><div class="t"><span>'+esc(tx(s))+'</span><small>'+ic('clock',13)+'Retroalimentación '+esc(fx(s))+'</small></div><span class="av">'+esc(ini(s.n))+'</span>'+
-        '<div class="who"><b>'+esc(s.n)+'</b><span>'+ic('building',15)+'<span>'+esc(s.e)+'</span></span></div><div><span class="pill acc">'+ic('arrow',13)+'Llega '+esc(addMin(s.h,-10))+' h</span></div></div>';});
+        '<div class="who"><b>'+esc(s.n)+'</b><span>'+ic('building',15)+'<span>'+esc(s.e)+'</span></span></div><div>'+(s.tm?tmPill(s):'<span class="pill acc">'+ic('arrow',13)+'Llega '+esc(addMin(s.h,-10))+' h</span>')+'</div></div>';});
     var ce=addMin(last.h,20);rows+=brk(ce+' – '+addMin(ce,10),'flag','Retroalimentación final y cierre del evento');
     return '<section class="card day-card"><div class="day-head"><div class="sec-h"><span class="badge">'+ic('calendar',20)+'</span><h2>'+esc(cap(dayLabel(g.d)))+'</h2></div><span class="muted small">Modalidad presencial · '+esc(S.sched.venue)+'</span></div><div class="slots">'+rows+'</div></section>';}).join('');
   var rules='<div class="al-rules">'+AL_RULES.map(function(r){return '<div class="al-rule"><span class="badge">'+ic(r[0],20)+'</span><div><b>'+r[1]+'</b><p>'+r[2]+'</p></div></div>';}).join('')+'</div>';
@@ -1968,7 +1981,7 @@ function alFlyer(){
   var fecha=Object.keys(days).map(function(d){return cap(dayLabel(d));}).join(' · ');
   var rows='',done=false;
   ST.forEach(function(s){if(!done&&s.h>=S.sched.cs&&f.h<S.sched.cs){rows+='<li class="fb"><b>'+esc(S.sched.cs)+'</b><span>Coffee break</span></li>';done=true;}
-    rows+='<li><b>'+esc(s.h)+'</b><span>'+esc(s.n)+'<small>'+esc(s.e)+'</small></span></li>';});
+    rows+='<li><b>'+esc(s.h)+'</b><span>'+esc(s.n)+'<small>'+esc(s.e)+(s.tm?' · <em class="fl-tm">En línea por Teams</em>':'')+'</small></span></li>';});
   var last=ST[ST.length-1];rows+='<li class="fb"><b>'+esc(addMin(last.h,20))+'</b><span>Retroalimentación final y cierre</span></li>';
   return '<section class="flyer" id="flyer" aria-label="Flyer de horarios"><div class="fl-top"><div class="fl-logo">'+(AL_LOGO()?'<img src="'+AL_LOGO()+'" alt="Universidad Anáhuac">':'')+'<span><b>Anáhuac</b> Cancún</span></div><span class="fl-brand">Escuela Internacional de Negocios</span>'+
     '<h2>Prácticas Profesionales</h2><p class="fl-sub">Presentaciones finales · Administración y Dirección de Empresas</p>'+
@@ -2034,7 +2047,7 @@ app.addEventListener('click',function(e){
   else if(a==='setwho'){var c=app.querySelector('input[name=whoSel]:checked');if(!c){toast('Elige tu nombre para continuar.');return;}
     switchWho(c.value);render();window.scrollTo(0,0);}
   else if(a==='gocoord'||a==='cojump'){e.preventDefault();var sec=b.dataset.sec;if(S.tab!=='coord'){S.tab='coord';try{history.replaceState(null,'','#coord');}catch(x){}render();}var el=document.getElementById('co-'+sec);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});var f=el.querySelector('input,textarea,button');if(f)f.focus({preventScroll:true});}}
-  else if(a==='co-add'){var sc=S.sched;sc.add=sc.add||[];var last=ST[ST.length-1];var nid='p'+Date.now().toString(36);sc.add.push({id:nid,n:'Nuevo practicante',e:'Empresa por confirmar',rep:'',d:last?last.d:'2026-11-23',h:last?addMin(last.h,20):'08:00'});saveSched();toast('Practicante agregado. Completa sus datos.');var ne=document.getElementById('cf_st_'+nid+'_n');if(ne){ne.scrollIntoView({block:'center'});ne.focus();ne.select();}}
+  else if(a==='co-add'){var sc=S.sched;sc.add=sc.add||[];var last=ST[ST.length-1];var nid='p'+Date.now().toString(36);sc.add.push({id:nid,n:'Nuevo practicante',e:'Empresa por confirmar',rep:'',d:last?last.d:'2026-11-30',h:last?addMin(last.h,20):'08:00'});saveSched();toast('Practicante agregado. Completa sus datos.');var ne=document.getElementById('cf_st_'+nid+'_n');if(ne){ne.scrollIntoView({block:'center'});ne.focus();ne.select();}}
   else if(a==='co-del'){var id=b.dataset.id;if(S.confirm!=='st:'+id){S.confirm='st:'+id;render();setTimeout(function(){if(S.confirm==='st:'+id){S.confirm=null;softRender();}},5000);return;}S.confirm=null;var sc2=S.sched;sc2.add=(sc2.add||[]).filter(function(x){return x.id!==id;});if(ST_BASE.some(function(x){return x.id===id;})){sc2.stx=sc2.stx||{};(sc2.stx[id]=sc2.stx[id]||{}).off=true;}saveSched();toast('Practicante quitado del programa');}
   else if(a==='co-reopen'){var key='ro:'+b.dataset.k+':'+b.dataset.sid;if(S.confirm!==key){S.confirm=key;render();setTimeout(function(){if(S.confirm===key){S.confirm=null;softRender();}},5000);return;}S.confirm=null;reopenEval(b.dataset.k,b.dataset.sid);}
   else if(a==='co-reset'){if(S.confirm!=='reset'){S.confirm='reset';render();setTimeout(function(){if(S.confirm==='reset'){S.confirm=null;softRender();}},5000);return;}S.confirm=null;S.sched={venue:VENUE0,cs:'10:00',ce:'10:20',slots:{}};saveSched();toast('Configuración original restablecida');}
