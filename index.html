@@ -890,6 +890,14 @@ label.f{font-size:15.5px;color:var(--ink)}
 .rc-seal{width:12cqw;justify-self:start;margin-left:2cqw}
 .rc-bottom .rc-sign{margin-top:0}
 
+.rm-list{display:flex;flex-direction:column;margin-top:14px}
+.rm-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 10px;border-top:1px solid var(--line);border-radius:10px}
+.rm-row:first-child{border-top:0}.rm-row.on{background:var(--accent-soft)}
+.rm-who b{display:block;font-size:15.5px}.rm-who span{font-size:13px;color:var(--muted)}
+.rm-row input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);width:100%}
+.rm-btns{display:flex;flex-wrap:wrap;gap:6px}
+.rm-prev{margin-top:14px}.rm-prev summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.rm-row{grid-template-columns:minmax(0,1fr)}}
 /* Reconocimientos */
 .recon{background:#fff;color:#1d1d1f;aspect-ratio:11/8.5;width:100%;padding:3.2%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 48px -20px rgba(27,22,19,.35);font-family:var(--f-body);container-type:inline-size}
 .rc-frame{height:100%;border:3px solid #e2570f;outline:1px solid #e2570f;outline-offset:-9px;border-radius:4px;padding:4cqw 6cqw 3cqw;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
@@ -1523,6 +1531,37 @@ function recHTMLv(r){
    '<div class="rv-sign"><img src="'+SIG_TANIA+'" alt="Firma de la Mtra. Tania Rivera Lozano"><span class="rv-line"></span><b>Mtra. Tania Rivera Lozano</b><span>Coordinadora de la Licenciatura en Administración y Dirección de Empresas</span></div></div></div></article>';
 }
 function recRender(r){return S.recStyle==='c'?recHTML(r):recHTMLv(r);}
+var REC_MAIL0={'ev-xareni':'xareni.figueroa@anahuac.mx','ev-maryfer':'maryfer.gomezsa@anahuac.mx','ev-jose':'manuel.aguiar@anahuac.mx'};
+try{S.recMail=JSON.parse(localStorage.getItem('pp-recmail')||'{}')||{};}catch(e){S.recMail={};}
+function recMailOf(r){return S.recMail[r.id]!=null?S.recMail[r.id]:(REC_MAIL0[r.id]||'');}
+function recIsF(r){return r.g==='f'||(r.gr&&/a\.$/.test(r.gr));}
+function recSubject(){return 'Agradecimiento · Evaluación de Prácticas Profesionales ADE';}
+function recBody(r){var f=recIsF(r),dear=r.miss?'Estimado(a) representante de '+r.a:(f?'Estimada ':'Estimado ')+r.full;
+  return dear+':\n\nReciba un cordial saludo. Le agradezco sinceramente su valiosa colaboración como '+(r.miss?'evaluador(a)':(f?'evaluadora':'evaluador'))+' en las Presentaciones Finales de Prácticas Profesionales de la Licenciatura en Administración y Dirección de Empresas, realizadas el '+recFecha()+'.\n\n'+
+  'Su experiencia, su tiempo y su retroalimentación son fundamentales para la formación de nuestros estudiantes y fortalecen la calidad de nuestro programa.\n\n'+
+  'Como muestra de gratitud, le comparto adjunto su reconocimiento.\n\n'+
+  'Con aprecio,\n\nMtra. Tania Rivera Lozano\nCoordinadora de la Licenciatura en Administración y Dirección de Empresas\nEscuela Internacional de Negocios · Universidad Anáhuac Cancún\ncoordadmin.uac@anahuac.mx · Ext. 154';}
+function recMailCard(L){
+  var rows=L.filter(function(r){return !r.miss;}).map(function(r){var m=recMailOf(r),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m);
+    return '<div class="rm-row'+(r.id===S.recSel?' on':'')+'"><div class="rm-who"><b>'+esc(r.full)+'</b><span>'+esc(r.kind)+'</span></div>'+
+      '<input type="email" data-recmail="'+esc(r.id)+'" value="'+esc(m)+'" placeholder="correo@anahuac.mx" aria-label="Correo de '+esc(r.full)+'">'+
+      '<div class="rm-btns"><button class="btn primary sm" data-act="rm-send" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Enviar</button>'+
+      '<button class="btn sm" data-act="rm-gmail" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('ext',16)+'Gmail</button>'+
+      '<button class="btn sm" data-act="rm-copy" data-id="'+esc(r.id)+'">'+ic('copy',16)+'Copiar</button>'+
+      '<button class="btn sm" data-act="rm-pdf" data-id="'+esc(r.id)+'">'+ic('download',16)+'PDF</button></div></div>';}).join('');
+  var cur=L.filter(function(r){return r.id===S.recSel;})[0];
+  var prev=cur&&!cur.miss?'<details class="rm-prev"><summary>Ver mensaje para '+esc(cur.full)+'</summary><p class="small muted" style="margin:10px 0 4px"><b>Asunto:</b> '+esc(recSubject())+'</p><pre class="al-msg">'+esc(recBody(cur))+'</pre></details>':'';
+  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Correos de agradecimiento</h2><p class="muted small" style="margin:2px 0 0">Mensaje personalizado para cada evaluador. <b>Enviar</b> abre tu correo con el destinatario, el asunto y el mensaje listos; descarga antes su <b>PDF</b> y adjúntalo.</p></div></div>'+
+    '<div class="rm-list">'+rows+'</div>'+prev+'</section>';
+}
+app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.recmail)return;S.recMail[t.dataset.recmail]=t.value.trim();try{localStorage.setItem('pp-recmail',JSON.stringify(S.recMail));}catch(x){}render();});
+app.addEventListener('click',function(e){var b=e.target.closest('[data-act^="rm-"]');if(!b||b.disabled)return;var a=b.dataset.act,r=recList().filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;
+  var to=recMailOf(r),su=recSubject(),bo=recBody(r);
+  if(a==='rm-send'){location.href='mailto:'+encodeURIComponent(to).replace(/%40/g,'@')+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);}
+  else if(a==='rm-gmail'){var u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);var w=window.open(u,'_blank','noopener');if(!w)location.href=u;}
+  else if(a==='rm-copy'){var txt='Para: '+to+'\nAsunto: '+su+'\n\n'+bo;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Mensaje copiado');},function(){toast('No se pudo copiar');});}
+  else if(a==='rm-pdf'){S.recSel=r.id;printBox(recRender(r),'p-rec');}
+});
 function viewRecon(){
   var L=recList(),cur=L.filter(function(r){return r.id===S.recSel;})[0]||L[0];S.recSel=cur?cur.id:'';
   var miss=L.filter(function(r){return r.miss;}).length;
@@ -1536,7 +1575,7 @@ function viewRecon(){
     '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Descargar todos en PDF ('+L.length+')</button>'+
     '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, orientación horizontal. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
     (miss?'<div class="notice">'+ic('info',18)+'<span>'+miss+(miss===1?' invitado aún no tiene':' invitados aún no tienen')+' nombre; se muestra «Representante de la empresa». Escríbelo en Representantes de empresa.</span></div>':'');
-  return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recRender(cur):'')+'</div></div></div>';
+  return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recRender(cur):'')+'</div></div></div>'+recMailCard(L);
 }
 app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.rec)return;
   if(t.dataset.rec==='sel'){S.recSel=t.value;render();}
