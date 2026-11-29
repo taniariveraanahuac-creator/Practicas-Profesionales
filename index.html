@@ -832,6 +832,13 @@ label.f{font-size:15.5px;color:var(--ink)}
 .fixhint{font-size:14.5px;color:var(--gold);font-weight:600}
 /* ===== Niveles en la paleta de la página (naranja Anáhuac) ===== */
 :root,:root[data-theme="light"],:root[data-theme="dark"]{--l0:#ff6a1f;--l1:#ff9a52;--l2:#ffc48a;--l3:#a89385}
+.tmcard{border:2px solid #5b5fc7!important}
+.tmcard .badge.tmb{background:#5b5fc7;color:#fff}
+.tmrow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:16px}
+.tmjoin{background:#5b5fc7!important;border-color:#5b5fc7!important;min-height:52px;font-size:17px}
+.tmdl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}
+.tmdl dt{font-size:13px;color:var(--muted);font-weight:600}.tmdl dd{margin:2px 0 0;font-size:20px;font-weight:700;font-family:var(--f-display)}
+.tmdl .tmurl{flex:1 1 100%}.tmdl .tmurl dd{font:500 14px var(--f-body);overflow-wrap:anywhere}
 .tmbox,.tmbox *{letter-spacing:normal;font-family:var(--f-body)}
 .tmbox{margin:0;padding:16px 18px;border-radius:var(--r);background:#eef1fb;border:2px solid #5b5fc7;color:#1d1d1f;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .tmbox .tm-h{display:flex;gap:10px;align-items:center;flex:1 1 100%;color:#3b3f9e;font-size:17px}
@@ -1199,7 +1206,7 @@ function viewPrograma(){
   var editRow=S.canEdit&&isCoord()&&!S.edit?'<div class="secbar">'+coordBtn('practicantes','Editar practicantes')+coordBtn('jurado','Editar jurado')+'<button class="btn" data-act="editsched">'+ic('pen',18)+'Editar días, horarios y lugar</button></div>':'';
   return '<div class="stack">'+
    '<div class="stats">'+stat('users','Practicantes',ST.length)+stat('award','Jurado presente + invitado',CORE+' + 1')+stat('clip','Evaluaciones firmadas',signed+' de '+total)+'</div>'+
-   unpubBar()+accessStrip()+editRow+(S.edit&&S.canEdit&&isCoord()?schedPanel():'')+juryCard()+cards+
+   unpubBar()+accessStrip()+editRow+(S.edit&&S.canEdit&&isCoord()?schedPanel():'')+juryCard()+teamsCard()+cards+
    '<p class="muted small" style="margin:0">Cada exposición dura 10 minutos y va seguida de 10 minutos de retroalimentación del jurado. Los practicantes se ordenan automáticamente por fecha y hora.</p></div>';
 }
 
@@ -1940,6 +1947,10 @@ var AL_RULES=[
   ['chat','Conecta durante la retroalimentación','Mientras el jurado retroalimenta al compañero anterior, conecta tu computadora con tu presentación sin hacer ruido.'],
   ['users','Camila y Julia te apoyan','Dos asistentes de apoyo estarán en el lugar para ayudarte con la conexión y el acceso.']
 ];
+function teamsCard(){var l=ST.filter(function(x){return x.tm;});if(!l.length)return '';var t=l[0].tm;
+  return '<section class="card tmcard"><div class="sec-h"><span class="badge tmb">'+ic('present',20)+'</span><div><h2>Reunión de Microsoft Teams</h2><p class="muted small" style="margin:2px 0 0">Presentación en línea: '+l.map(function(x){return '<b>'+esc(x.n)+'</b> a las '+esc(x.h)+' h';}).join(', ')+'.</p></div></div>'+
+  '<div class="tmrow"><a class="btn primary tmjoin" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+ic('ext',18)+'Unirse a la reunión</a>'+
+  '<dl class="tmdl"><div><dt>Id. de reunión</dt><dd class="num">'+esc(t.id)+'</dd></div><div><dt>Código de acceso</dt><dd>'+esc(t.pc)+'</dd></div><div class="tmurl"><dt>Liga</dt><dd><a href="'+esc(t.u)+'" target="_blank" rel="noopener">'+esc(t.u)+'</a></dd></div></dl></div></section>';}
 function tmBox(s,big){if(!s||!s.tm)return '';var t=s.tm;
   return '<div class="tmbox'+(big?' big':'')+'"><div class="tm-h">'+ic('present',20)+'<b>'+esc(s.n.split(' ')[0])+' presenta en línea por Microsoft Teams</b></div>'+
   '<a class="btn primary" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+ic('ext',18)+'Unirse a la reunión</a>'+
