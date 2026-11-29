@@ -867,9 +867,9 @@ label.f{font-size:15.5px;color:var(--ink)}
 .rv-shape.b{width:32cqw;height:2.4cqw;left:-7cqw;bottom:9.5cqw;transform:rotate(-58deg);background:#f0a04b}
 .rv-shape.c{width:20cqw;height:.6cqw;left:9cqw;bottom:31cqw;transform:rotate(-58deg);background:#fff;opacity:.7}
 .rv-side img{position:relative;height:10cqw;width:auto;filter:drop-shadow(0 .5cqw 1.2cqw rgba(0,0,0,.5))}
-.rv-vert{position:relative;margin-top:3cqw;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-display);font-weight:800;font-size:4.2cqw;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:#fff}
+.rv-vert{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:4.2cqw;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:#fff;z-index:1}
 .rv-year{position:relative;z-index:1;margin-top:auto;font-family:var(--f-display);font-weight:800;font-size:5cqw;line-height:1;color:transparent;-webkit-text-stroke:1.5px #f0a04b;background:#15100d;padding:.2cqw 1cqw}
-.rv-main{position:relative;padding:3.6cqw 4.6cqw 3cqw;display:flex;flex-direction:column;border-top:1.2cqw solid #e2570f;background:radial-gradient(circle at 100% 0,#fdebdf 0,transparent 32cqw)}
+.rv-main{position:relative;padding:3.6cqw 4.6cqw 3cqw;display:flex;flex-direction:column;border-top:1.2cqw solid #e2570f;background:linear-gradient(205deg,#fdebdf 0,#fffdfb 30%)}
 .rv-top{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
 .rv-top b{display:block;font-family:var(--f-display);font-size:1.9cqw;color:#1d1d1f;line-height:1.1}.rv-top div span{font-size:1.35cqw;font-weight:600;color:#b8430a}
 .rv-chip{font-size:1.2cqw;font-weight:700;color:#fff;background:#1b1613;border-radius:5cqw;padding:.7cqw 1.6cqw;white-space:nowrap}
@@ -898,6 +898,12 @@ label.f{font-size:15.5px;color:var(--ink)}
 .rm-btns{display:flex;flex-wrap:wrap;gap:6px}
 .rm-prev{margin-top:14px}.rm-prev summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:900px){.rm-row{grid-template-columns:minmax(0,1fr)}}
+.pdf-stage{position:fixed;left:-12000px;top:0;width:1056px;z-index:-1}
+.pdf-stage .recon{width:1056px!important;height:816px!important;aspect-ratio:auto!important;box-shadow:none!important;border-radius:0!important}
+.pdf-stage .recon:not(.rv){padding:26px!important}
+.rm-key{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:14px;padding:12px;border:1px dashed var(--line2);border-radius:10px}
+.rm-key .f{margin:0}.rm-key input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink)}
+@media(max-width:700px){.rm-key{grid-template-columns:minmax(0,1fr)}}
 /* Reconocimientos */
 .recon{background:#fff;color:#1d1d1f;aspect-ratio:11/8.5;width:100%;padding:3.2%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 48px -20px rgba(27,22,19,.35);font-family:var(--f-body);container-type:inline-size}
 .rc-frame{height:100%;border:3px solid #e2570f;outline:1px solid #e2570f;outline-offset:-9px;border-radius:4px;padding:4cqw 6cqw 3cqw;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
@@ -1541,18 +1547,43 @@ function recBody(r){var f=recIsF(r),dear=r.miss?'Estimado(a) representante de '+
   'Su experiencia, su tiempo y su retroalimentación son fundamentales para la formación de nuestros estudiantes y fortalecen la calidad de nuestro programa.\n\n'+
   'Como muestra de gratitud, le comparto adjunto su reconocimiento.\n\n'+
   'Con aprecio,\n\nMtra. Tania Rivera Lozano\nCoordinadora de la Licenciatura en Administración y Dirección de Empresas\nEscuela Internacional de Negocios · Universidad Anáhuac Cancún\ncoordadmin.uac@anahuac.mx · Ext. 154';}
+try{S.mailKey=localStorage.getItem('pp-mailkey')||'';S.mailSent=JSON.parse(localStorage.getItem('pp-mailsent')||'{}')||{};}catch(e){S.mailKey='';S.mailSent={};}
+function canShareFiles(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}));}catch(e){return false;}}
+async function recSendApi(r){
+  if(!S.mailKey){toast('Escribe primero la clave de envío.');var k=document.getElementById('rmKey');if(k)k.focus();return false;}
+  var d=await recPdf([r]),b64=d.output('datauristring').split(',')[1];
+  var res=await fetch(CLOUD.url,{method:'POST',body:JSON.stringify({action:'mail',key:S.mailKey,to:recMailOf(r),name:r.full,subject:recSubject(),body:recBody(r),filename:recFile(r),pdf:b64})});
+  var j=await res.json();if(!j||!j.ok)throw new Error((j&&j.error)||'No se pudo enviar');
+  S.mailSent[r.id]=new Date().toISOString();try{localStorage.setItem('pp-mailsent',JSON.stringify(S.mailSent));}catch(x){}
+  return true;
+}
+app.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.rmkey){S.mailKey=t.value.trim();try{localStorage.setItem('pp-mailkey',S.mailKey);}catch(x){}}});
+app.addEventListener('click',async function(e){var b=e.target.closest('[data-act="rm-api"],[data-act="rm-all"],[data-act="rm-share"]');if(!b||b.disabled)return;var a=b.dataset.act,lbl=b.innerHTML;
+  var L=recList();
+  if(a==='rm-share'){var r=L.filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;b.disabled=true;b.textContent='Preparando…';
+    try{var d=await recPdf([r]);var f=new File([d.output('blob')],recFile(r),{type:'application/pdf'});await navigator.share({files:[f],title:recSubject(),text:recBody(r)});}catch(x){if(x&&x.name!=='AbortError')toast('No se pudo compartir: '+(x.message||x));}
+    finally{b.disabled=false;b.innerHTML=lbl;}return;}
+  var list=a==='rm-all'?L.filter(function(r){return !r.miss&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recMailOf(r));}):L.filter(function(x){return x.id===b.dataset.id;});
+  if(!list.length){toast('No hay correos capturados.');return;}
+  b.disabled=true;var n=0;
+  try{for(var i=0;i<list.length;i++){b.textContent='Enviando '+(i+1)+' de '+list.length+'…';if(!(await recSendApi(list[i])))break;n++;}
+    if(n)toast(n===1?'Correo enviado a '+list[0].full:'Se enviaron '+n+' correos con su reconocimiento');}
+  catch(x){toast('No se envió: '+(x.message||x));}
+  finally{b.disabled=false;b.innerHTML=lbl;render();}
+});
 function recMailCard(L){
   var rows=L.filter(function(r){return !r.miss;}).map(function(r){var m=recMailOf(r),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m);
     return '<div class="rm-row'+(r.id===S.recSel?' on':'')+'"><div class="rm-who"><b>'+esc(r.full)+'</b><span>'+esc(r.kind)+'</span></div>'+
       '<input type="email" data-recmail="'+esc(r.id)+'" value="'+esc(m)+'" placeholder="correo@anahuac.mx" aria-label="Correo de '+esc(r.full)+'">'+
-      '<div class="rm-btns"><button class="btn primary sm" data-act="rm-send" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Enviar</button>'+
-      '<button class="btn sm" data-act="rm-gmail" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('ext',16)+'Gmail</button>'+
+      '<div class="rm-btns">'+(S.mailSent[r.id]?'<span class="pill ok">'+ic('check',13)+'Enviado</span>':'')+'<button class="btn primary sm" data-act="rm-api" data-id="'+esc(r.id)+'"'+(ok&&CLOUD.url?'':' disabled')+'>'+ic('mail',16)+'Enviar con PDF</button>'+
+      (canShareFiles()?'<button class="btn sm" data-act="rm-share" data-id="'+esc(r.id)+'">'+ic('ext',16)+'Compartir PDF</button>':'')+
+      '<button class="btn sm" data-act="rm-send" data-id="'+esc(r.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Abrir en correo</button>'+
       '<button class="btn sm" data-act="rm-copy" data-id="'+esc(r.id)+'">'+ic('copy',16)+'Copiar</button>'+
       '<button class="btn sm" data-act="rm-pdf" data-id="'+esc(r.id)+'">'+ic('download',16)+'PDF</button></div></div>';}).join('');
   var cur=L.filter(function(r){return r.id===S.recSel;})[0];
   var prev=cur&&!cur.miss?'<details class="rm-prev"><summary>Ver mensaje para '+esc(cur.full)+'</summary><p class="small muted" style="margin:10px 0 4px"><b>Asunto:</b> '+esc(recSubject())+'</p><pre class="al-msg">'+esc(recBody(cur))+'</pre></details>':'';
-  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Correos de agradecimiento</h2><p class="muted small" style="margin:2px 0 0">Mensaje personalizado para cada evaluador. <b>Enviar</b> abre tu correo con el destinatario, el asunto y el mensaje listos; descarga antes su <b>PDF</b> y adjúntalo.</p></div></div>'+
-    '<div class="rm-list">'+rows+'</div>'+prev+'</section>';
+  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Correos de agradecimiento</h2><p class="muted small" style="margin:2px 0 0"><b>Enviar con PDF</b> manda el mensaje personalizado con su reconocimiento adjunto desde la plataforma. <b>Compartir PDF</b> abre Outlook u otra app con el archivo ya adjunto (si tu equipo lo permite).</p></div></div>'+
+    '<div class="rm-key"><label class="f" for="rmKey">Clave de envío</label><input type="password" id="rmKey" data-rmkey="1" value="'+esc(S.mailKey||'')+'" placeholder="La clave MAIL_KEY de tu Apps Script" autocomplete="off"><button class="btn dark" data-act="rm-all"'+(CLOUD.url?'':' disabled')+'>'+ic('mail',18)+'Enviar a todos con su PDF</button></div>'+(CLOUD.url?'':'<div class="notice">'+ic('info',18)+'<span>Para enviar con el PDF adjunto se necesita la nube (nube.json).</span></div>')+'<div class="rm-list">'+rows+'</div>'+prev+'</section>';
 }
 app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.recmail)return;S.recMail[t.dataset.recmail]=t.value.trim();try{localStorage.setItem('pp-recmail',JSON.stringify(S.recMail));}catch(x){}render();});
 app.addEventListener('click',function(e){var b=e.target.closest('[data-act^="rm-"]');if(!b||b.disabled)return;var a=b.dataset.act,r=recList().filter(function(x){return x.id===b.dataset.id;})[0];if(!r)return;
@@ -1560,8 +1591,34 @@ app.addEventListener('click',function(e){var b=e.target.closest('[data-act^="rm-
   if(a==='rm-send'){location.href='mailto:'+encodeURIComponent(to).replace(/%40/g,'@')+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);}
   else if(a==='rm-gmail'){var u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo);var w=window.open(u,'_blank','noopener');if(!w)location.href=u;}
   else if(a==='rm-copy'){var txt='Para: '+to+'\nAsunto: '+su+'\n\n'+bo;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Mensaje copiado');},function(){toast('No se pudo copiar');});}
-  else if(a==='rm-pdf'){S.recSel=r.id;printBox(recRender(r),'p-rec');}
+  else if(a==='rm-pdf'){recDownload([r],r,b);}
 });
+/* ---------- PDF directo (una hoja carta por reconocimiento) ---------- */
+var PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise(function(ok,ko){var x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=function(){ko(new Error('No se pudo cargar '+u));};document.head.appendChild(x);});}
+async function pdfReady(){if(!window.html2canvas)await loadScript(PDF_LIBS[0]);if(!(window.jspdf&&window.jspdf.jsPDF))await loadScript(PDF_LIBS[1]);}
+async function recPdf(list){
+  await pdfReady();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  var st=document.createElement('div');st.className='pdf-stage';document.body.appendChild(st);
+  var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'in',format:'letter',compress:true});
+  try{
+    for(var i=0;i<list.length;i++){
+      st.innerHTML=recRender(list[i]);var el=st.firstChild;
+      await new Promise(function(r){setTimeout(r,30);});
+      var cv=await window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,width:1056,height:816,windowWidth:1400});
+      if(i)doc.addPage('letter','landscape');
+      doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,11,8.5);
+    }
+  }finally{st.remove();}
+  return doc;
+}
+async function recDownload(list,one,btn){
+  var lbl=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.textContent='Generando PDF…';}
+  try{var d=await recPdf(list);d.save(recFile(one));toast(list.length>1?'Se descargaron '+list.length+' reconocimientos en un PDF':'Reconocimiento descargado');}
+  catch(e){toast('No se pudo generar el PDF directo; se abre la impresión.');printBox(list.map(recRender).join(''),'p-rec');}
+  finally{if(btn){btn.disabled=false;btn.innerHTML=lbl;}}
+}
+function recFile(r){return 'Reconocimiento - '+(r?r.full:'evaluadores').replace(/[\\/:*?"<>|]/g,'')+'.pdf';}
 function viewRecon(){
   var L=recList(),cur=L.filter(function(r){return r.id===S.recSel;})[0]||L[0];S.recSel=cur?cur.id:'';
   var miss=L.filter(function(r){return r.miss;}).length;
@@ -1573,7 +1630,7 @@ function viewRecon(){
     '<label class="f" for="recFecha">Fecha del reconocimiento</label><input type="text" id="recFecha" data-rec="fecha" value="'+esc(recFecha())+'">'+
     '<button class="btn primary" data-act="rec-print" data-v="one">'+ic('download',18)+'Descargar en PDF</button>'+
     '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Descargar todos en PDF ('+L.length+')</button>'+
-    '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, tamaño <b>Carta</b>, márgenes <b>Ninguno</b> y activa <b>Gráficos de fondo</b>. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
+    '<p class="muted small" style="margin:0">El PDF se descarga directo, un reconocimiento por hoja carta horizontal. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
     (miss?'<div class="notice">'+ic('info',18)+'<span>'+miss+(miss===1?' invitado aún no tiene':' invitados aún no tienen')+' nombre; se muestra «Representante de la empresa». Escríbelo en Representantes de empresa.</span></div>':'');
   return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recRender(cur):'')+'</div></div></div>'+recMailCard(L);
 }
@@ -1583,7 +1640,7 @@ app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.datas
   else if(t.dataset.rec==='fecha'){S.recFecha=t.value.trim()||'30 de noviembre de 2026';render();}});
 app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
   if(a==='rec-print'){if(!isCoord())return;var L=recList(),sel=b.dataset.v==='all'?L:L.filter(function(r){return r.id===S.recSel;});
-    printBox(sel.map(recRender).join(''),'p-rec');}
+    recDownload(sel,b.dataset.v==='all'?null:sel[0],b);}
   else if(a==='rec-style'){S.recStyle=b.dataset.v;try{localStorage.setItem('pp-recstyle',S.recStyle);}catch(x){}render();}
   else if(a==='gorec'){S.ltab='rec';S.tab='cartas';try{history.replaceState(null,'','#cartas');}catch(x){}render();window.scrollTo(0,0);}
 });

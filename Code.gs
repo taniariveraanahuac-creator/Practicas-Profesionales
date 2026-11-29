@@ -14,6 +14,13 @@
  *    del repositorio:  { "url": "https://script.google.com/macros/s/XXXX/exec" }
  *
  * Una fila por evaluador y practicante. La columna "Datos" la usa la página: no la edites a mano.
+ *
+ * CORREOS CON RECONOCIMIENTO ADJUNTO (pestaña Cartas → Reconocimientos):
+ * a) Engrane (Configuración del proyecto) → Propiedades de la secuencia de comandos →
+ *    Agregar propiedad:  MAIL_KEY  =  una clave que solo tú conozcas (la escribes una vez en la página).
+ * b) Implementar → Administrar implementaciones → lápiz (editar) → Versión: "Nueva versión" → Implementar.
+ *    Autoriza el permiso para enviar correo. La URL /exec no cambia.
+ * Los correos salen de la cuenta de Google con la que implementaste, con respuesta a coordadmin.uac@anahuac.mx.
  */
 var SHEET = 'Evaluaciones';
 var HEAD = ['Clave', 'Evaluador', 'Practicante', 'Actualizado', 'Firmada', 'Calificación', 'Folio', 'Comentarios', 'Datos (no editar)'];
@@ -56,6 +63,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var body = JSON.parse(e.postData.contents);
+    if (body.action === 'mail') return mail_(body);
     if (body.action !== 'save' || !body.items) return out_({ ok: false, error: 'Solicitud no válida' });
     var s = sheet_(), v = s.getDataRange().getValues(), idx = {};
     for (var i = 1; i < v.length; i++) idx[String(v[i][0])] = i + 1;
@@ -82,4 +90,21 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Correo de agradecimiento con el reconocimiento en PDF ---------- */
+function mail_(b) {
+  var key = PropertiesService.getScriptProperties().getProperty('MAIL_KEY');
+  if (!key) return out_({ ok: false, error: 'Falta configurar MAIL_KEY en las propiedades del proyecto de Apps Script.' });
+  if (b.key !== key) return out_({ ok: false, error: 'La clave de envío no es correcta.' });
+  var to = String(b.to || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return out_({ ok: false, error: 'Correo no válido.' });
+  if (!b.pdf) return out_({ ok: false, error: 'Falta el PDF.' });
+  var blob = Utilities.newBlob(Utilities.base64Decode(b.pdf), 'application/pdf', String(b.filename || 'Reconocimiento.pdf'));
+  MailApp.sendEmail({ to: to, subject: String(b.subject || 'Agradecimiento'), body: String(b.body || ''),
+    name: 'Mtra. Tania Rivera Lozano', replyTo: 'coordadmin.uac@anahuac.mx', attachments: [blob] });
+  var ss = SpreadsheetApp.getActive(), log = ss.getSheetByName('Correos');
+  if (!log) { log = ss.insertSheet('Correos'); log.appendRow(['Fecha', 'Para', 'Nombre', 'Asunto', 'Archivo']); log.setFrozenRows(1); }
+  log.appendRow([new Date(), to, String(b.name || ''), String(b.subject || ''), String(b.filename || '')]);
+  return out_({ ok: true, quota: MailApp.getRemainingDailyQuota() });
 }
