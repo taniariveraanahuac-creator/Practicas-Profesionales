@@ -1454,7 +1454,7 @@ function recHTML(r){
   var logo=AL_LOGO();
   return '<article class="recon"><div class="rc-frame"><div class="rc-head">'+(logo?'<img src="'+logo+'" alt="Universidad Anáhuac">':'')+'<div><b>Universidad Anáhuac Cancún</b><span>Escuela Internacional de Negocios</span></div></div>'+
    '<p class="rc-otorga">otorga el presente</p><h2 class="rc-title">Reconocimiento</h2><p class="rc-a">a</p>'+
-   '<p class="rc-name">'+esc(r.n)+'</p><p class="rc-cargo">'+esc(r.c)+(r.a?' · '+esc(r.a):'')+'</p>'+
+   '<p class="rc-name">'+esc(r.n)+'</p><p class="rc-cargo">'+esc(r.c)+(r.a&&r.a!==r.n?' · '+esc(r.a):'')+'</p>'+
    '<p class="rc-text">por su valiosa colaboración en la evaluación de las <b>Presentaciones Finales de Prácticas Profesionales</b> de la Licenciatura en Administración y Dirección de Empresas. Su experiencia, tiempo y retroalimentación contribuyen a la formación de líderes que trascienden.</p>'+
    '<p class="rc-date">Cancún, Quintana Roo, a '+esc(recFecha())+'.</p>'+
    '<div class="rc-sign"><img src="'+SIG_TANIA+'" alt="Firma de la Mtra. Tania Rivera Lozano"><span class="rc-line"></span><b>Mtra. Tania Rivera Lozano</b><span>Coordinadora de la Licenciatura en Administración y Dirección de Empresas</span><span>Escuela Internacional de Negocios</span></div></div></article>';
