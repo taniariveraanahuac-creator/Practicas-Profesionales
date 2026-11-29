@@ -1970,7 +1970,7 @@ function alFlyer(){
   ST.forEach(function(s){if(!done&&s.h>=S.sched.cs&&f.h<S.sched.cs){rows+='<li class="fb"><b>'+esc(S.sched.cs)+'</b><span>Coffee break</span></li>';done=true;}
     rows+='<li><b>'+esc(s.h)+'</b><span>'+esc(s.n)+'<small>'+esc(s.e)+'</small></span></li>';});
   var last=ST[ST.length-1];rows+='<li class="fb"><b>'+esc(addMin(last.h,20))+'</b><span>Retroalimentación final y cierre</span></li>';
-  return '<section class="flyer" id="flyer" aria-label="Flyer de horarios"><div class="fl-top"><div class="fl-logo">'+(AL_LOGO()?'<img src="'+AL_LOGO()+'" alt="Universidad Anáhuac">':'')+'<span><b>Anáhuac</b> Cancún</span></div><span class="fl-brand">Anáhuac Cancún · Escuela Internacional de Negocios</span>'+
+  return '<section class="flyer" id="flyer" aria-label="Flyer de horarios"><div class="fl-top"><div class="fl-logo">'+(AL_LOGO()?'<img src="'+AL_LOGO()+'" alt="Universidad Anáhuac">':'')+'<span><b>Anáhuac</b> Cancún</span></div><span class="fl-brand">Escuela Internacional de Negocios</span>'+
     '<h2>Prácticas Profesionales</h2><p class="fl-sub">Presentaciones finales · Administración y Dirección de Empresas</p>'+
     '<div class="fl-chips"><span>'+ic('calendar',16)+esc(fecha)+'</span><span>'+ic('pin',16)+esc(S.sched.venue)+'</span><span>'+ic('users',16)+'Presencial</span></div></div>'+
     '<div class="fl-body"><ol class="fl-list">'+rows+'</ol><div class="fl-side"><div class="fl-rule"><b>10 + 10</b><span>min de exposición y de retroalimentación</span></div>'+
