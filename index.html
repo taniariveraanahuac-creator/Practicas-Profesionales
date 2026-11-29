@@ -845,6 +845,36 @@ label.f{font-size:15.5px;color:var(--ink)}
 .tmbox .btn.primary{background:#5b5fc7;border-color:#5b5fc7}.tmbox p{margin:0;color:#1d1d1f}
 .al-mine .tmbox{margin-top:12px}
 .fl-tm{font-style:normal;font-weight:700;color:#5b5fc7}
+#printBox{display:none}
+@media print{
+  html.printing,body.printing{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important}
+  body.printing>*:not(#printBox){display:none!important}
+  body.printing #printBox{display:block;background:#fff}
+  #printBox.p-fl{padding:8mm}
+  #printBox.p-rec .recon{margin:0;padding:8mm!important;background:#fff}
+  #printBox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printBox.p-rec .recon{width:100%;height:210mm;aspect-ratio:auto;box-shadow:none;border-radius:0;overflow:hidden;box-sizing:border-box;break-after:page;page-break-after:always}
+  #printBox.p-rec .recon:last-child{break-after:auto;page-break-after:auto}
+  #printBox.p-fl .flyer{box-shadow:none;max-width:none;zoom:.8}
+}
+/* Reconocimientos */
+.recon{background:#fff;color:#1d1d1f;aspect-ratio:11/8.5;width:100%;padding:3.2%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 48px -20px rgba(27,22,19,.35);font-family:var(--f-body);container-type:inline-size}
+.rc-frame{height:100%;border:3px solid #e2570f;outline:1px solid #e2570f;outline-offset:-9px;border-radius:4px;padding:4cqw 6cqw 3cqw;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.rc-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.6cqw;background:#e2570f}
+.rc-head{display:flex;align-items:center;gap:1.6cqw;align-self:flex-start;text-align:left}
+.rc-head img{height:6.5cqw;width:auto}.rc-head b{display:block;font-family:var(--f-display);font-size:2.3cqw;line-height:1.1}.rc-head span{font-size:1.5cqw;color:#b8430a;font-weight:600}
+.rc-otorga{margin:1.6cqw 0 0;font-size:1.7cqw;color:#5b4f47}
+.rc-title{font-family:var(--f-display);font-size:6.2cqw;line-height:1;margin:.6cqw 0 0;color:#e2570f;font-weight:800}
+.rc-a{margin:.8cqw 0 0;font-size:1.7cqw;color:#5b4f47}
+.rc-name{margin:.6cqw 0 0;font-family:var(--f-serif);font-size:4cqw;line-height:1.1;font-weight:600;border-bottom:1px solid #e7dfd8;padding:0 3cqw .6cqw}
+.rc-cargo{margin:.8cqw 0 0;font-size:1.55cqw;color:#5b4f47;font-weight:600}
+.rc-text{margin:1.8cqw auto 0;max-width:72cqw;font-family:var(--f-serif);font-size:1.85cqw;line-height:1.5}
+.rc-date{margin:1.2cqw 0 0;font-size:1.55cqw;color:#5b4f47}
+.rc-sign{margin-top:auto;display:flex;flex-direction:column;align-items:center;font-size:1.4cqw;line-height:1.35;color:#3a322d}
+.rc-sign img{height:9cqw;width:auto;margin-bottom:-.4cqw;filter:contrast(1.6)}
+.rc-line{display:block;width:30cqw;border-top:1.5px solid #1d1d1f;margin-bottom:.6cqw}
+.rc-sign b{font-size:1.7cqw;color:#1d1d1f}
+
 /* Practicantes presenciales */
 .al-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;font-weight:600}
 .al-find select{flex:1 1 260px;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--surface2);color:var(--ink)}
@@ -880,12 +910,7 @@ label.f{font-size:15.5px;color:var(--ink)}
 .fl-qr .qrbox{position:relative;width:110px;height:110px;flex:none;background:#fff;border-radius:8px;padding:4px}.fl-qr .qrbox svg{width:100%;height:100%;display:block}
 .fl-foot{margin:0;padding:0 34px 22px;color:#6b5f57;font-size:14px}
 @media(max-width:640px){.fl-body{grid-template-columns:minmax(0,1fr);padding:18px}.fl-top{padding:20px 18px 18px}.fl-foot{padding:0 18px 18px}.fl-tips{font-size:17px}}
-@media print{
-  body.pf *{visibility:hidden}
-  body.pf #flyer,body.pf #flyer *{visibility:visible}
-  body.pf #flyer{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  @page{size:letter;margin:10mm}
-}
+
 </style>
 </head>
 <body>
@@ -1407,8 +1432,61 @@ function currentLetter(){
 }
 function letterHTML(){return currentLetter().paras.map(paraHTML).join('');}
 
+/* ---------- Reconocimientos (solo coordinación) ---------- */
+function printBox(html,mode){var bx=document.getElementById('printBox');if(!bx){bx=document.createElement('div');bx.id='printBox';document.body.appendChild(bx);}
+  bx.className=mode;bx.innerHTML=html;document.body.classList.add('printing');document.documentElement.classList.add('printing');
+  var st=document.getElementById('printPage');if(!st){st=document.createElement('style');st.id='printPage';document.head.appendChild(st);}
+  st.textContent='@page{size:letter '+(mode==='p-rec'?'landscape':'portrait')+';margin:0}';
+  setTimeout(function(){try{window.print();}catch(x){}setTimeout(function(){document.body.classList.remove('printing');document.documentElement.classList.remove('printing');bx.innerHTML='';},800);},80);}
+
+var SIG_TANIA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAACECAYAAAC9MeaxAAAa60lEQVR42u2deZgU1dXGf40aJS5EJRKXuPK5oqC4A4qgiIKIirsoiIIoKopL1Bj3gDqKGFdwiUHcghvuioIEBRWC+OGOxv1TUKNGxb2/P+6p1O07VdXV3VU93V3nfR6e2zNdM03duafuuee85z25tm03RqFQAHAB8EfnexcDf6jXG2qlf1OF4r/wjHu8/ANYq55vSA1coTCYYL0eBkyT1/9WA1co6h9HyThTxqVkfFkNXKFoDCwBusnrb2RcTg1coahvNMl4qPW9z2XsV883ltMoukJB3rOHmN/XHVyhUKiBKxQtjbNkPCPimj5q4ApFfaK3jGN0B1coGg9bRrz3rozrqoErFPWJ5YFZIe99J+OKauAKRf2hu4wvhby/tIwvqIErFPWHzjI+FfL+BjL+ogauUNQfdpHxriLXraIGXhm+w5AKFgDb67pTVAl9ZM0Vw1tq4OXjI2BZeb0ZJuDRX9eeImXsKuM9Ma59UQ28PNwBrA48BPQAXpXv36vrT5EyPBGHR4hHY0W56KVhP2CyvO4rRm5P6P8Ba+g6VJAe/zwfscltCfwT+BL4je7gpWOojJ9Yxg0wQsbVgcG6DhUp4jaKB9beR5lsZaGXtZPbuBq/yP46XYOKFDDCkmYKw9oyPqoGXjoG4RfYPxNyNgefSaRQkIL22oyIa/bEDwKrgVOePE7YBH8g47K6FhUpoB3waZFrPGWXuWrgpaMLhZFMF9+rgStSwjHEqx5rF2OXR6PowWfvx4Cn8bnAlKCyoVBUgsVA2yLramsM/3wOsI3u4KVhNxknFrnOow9eqmtSkSDaxrjmSBpAUbWlDHwnGW8scp1XwXOwrklFwvipyPue+OLTauClY9OY130s45q6HhUJoa+Ms4tct5KMN6uBU7J6xgrAwhjXLq3rUZEw9pfx7qzccLWNaGcZHyrhZz7VdUmpGmOtgV9jtL3/HWPHypr+2hUR19wi4w1q4KVjNRlfj3GtF+X8UtdlJE4BtsJkJ1Ytcu03mMDR3cAlGZyr1WJcc7iMR6uBlw5PIeM/xBejX0VtuAD9MUok3SyPyPZ2Ppej18/ykGyF6bO1CtAG2Fb+dQP2InviimMjrumpLnpl2MthqkXhFyfgkUX0EoNeXxZo0A60AMPfj8vbPwP4Mybg1B+4j2yVh06KuMZLyY5ulJuuNtGlFPJKH+DBjJJd+mOYVhs53/8ZmAI8XOEZ8VDgVuBC4OyMzOm3EpvIZYlcVcuRajsQ14k6VtUoAdcAh4grjdXO9g7ZpZPCJjJumKGHZmvgs4j3BxA/PqQGHoB+lpBDqVi1wRffn53WOYtkBx+bwmd1xW/X82ZGjPtiCqsUgzC+SH2EGngRrC/jazGv72S9frJBF955wJ8opOdeSXAJbVJ4kOZlk42OQTL+LeLIsrK8vk8NvDx4QbMfY16/tnXubDT0w1B121qUyO5V+Nx9LPd/BNlLjz0f8v6t1vygvcnKwzcyfhjz+lWcn2sUTATuF+NeBAyrknGDof2+JZ7D1SgAvpDxvUbMKCxdZe1zKL1CZ6UG6qLxLPAryz0/t8pew1pAe7KXaiQiW+F5NOugVNWKsHaJIvLfNtA8j8QPmC0C9qa69NGpmBqAqzK4Q3vSSycHvHevo96iBl4BOsUs1fOwTYOU7N2GX/I6Xlxyqti5wwuqHQLcTnYryNyMxEzr/D1TDbxyeKmuZYjPsabOd53ZwHbAD7JrV1Oh809yDMiycYOhR7vaA2fhy4YNRKvJEsFXxNdZG2C9nkz9Cut7Lnm7Kn/2Y3L2fB44PiJ6TEbaE/3V+d6F1oOvoVHNKPrnJTxUPIP4oQ7ndA/LuF+qsnEPl8/uJa+3y7BxAxzkuOMAT+BzAG7XevDksKylhU7MyPk3dRixfRi/qOGwKn72LfiljrsDj6MYgqmHd72qs4GLMnD/i6tp4MsRX01jXRlXrqPJ3FZcYzBMtMOq2OP6EXmA1r0KaAp4xhEOudly0Wnw6rm2raitZuwDMLnhodb360F0sSvwHH6RTNcqfe7DwFNi3MPUuAnin68mO/eqmLTYkS30/7kVk9Go1toYDbxazXLRqZiC+pmYXPiG4oovkrPqT+KS74fpE+79J8+s8YV0MH4TuybgVKqj4nKpVVt/UMr89XrEd05AdyzBuXCqHHS1v14s4xfifV1bwd+xl3Usmyx2lEvbwLcGOmK6hHaheVR9EvCG3NxMqzDg5iKtXWsFO+Hn6W+nOlHZqZbyyLGyKBTRBnURLV9YE7fP+LuYNN6kEn73BXJ/WwHz5LMWAJuncQY/QIx5bwz972sMi8rDiZiKKYr0Jfu4DhbR05b7NbAKgoHjxPP5Qds6ReJZ6/XtNVI1dydwoHV8eBEjpfUJhi7bB6N4tI6sp+Hy8C5m6H/BLxyaZ8UXNidBRZf95KmzpSWU+ACmgfoLsju/I//5YmoZo8TVrfXG618Dy8u5bt8UP6c7MAGfQ35zC54j6wHjgBPwy0OPqEGvIlcCtXmKbJaEtEH+i/X1DPEqB3oVcpUaeC9MdZRXjjdHzqNBQgXeuaBrkXPGfGALcUV3q9FF9DawHqZ++8AUP+c6fGrrvRgRiOfVhkNxkxwHwZQZL12jx4Y4klDbA7Pw+fSPOO83yWboYhhW3/NWFfZYfkyM+y1MLe02ESoknpu+VJHfuwW+yklSuEFcoh0S+F2niXG/l6Jx95QH3TCJVewmXkKjGvdx+O2CysVzlnFTQ8adx+dG4DDsiEFzxvn5LTFknRMxQehZFEbOx5MAk+0fcrD/F6bXd3uK19KuHaNKrLc1KdNIlvDQMaFz8vmkW154mngvW8hntZGvGxlDreNdOV5OHsNDoAbaEru7LBh240cUBkrj4HmMdoD3M0OB6bKpdsNkmHaw4kFnVspkO8zqCvpHSmMDbWK58WFYnULeetJ4PIHKpGWL3AMVKJ1eJ57ODJprntPgBSGVRqZvwejtjwAuq/L/fzAmILaL49WNCljbu1O6wm5evLqewEkEd2bpToVc9JMs4+6bEtXvf/CLJUi4ZfHABBQ7dndKWUmQBHGrGPcpDWjch2LSNicQ3mhyixJ+34uWcX8i63EQvjrLKS1w9ofCgJcraz1PjP/xMsVKkYeXbdwLrcAileiie6qfP2GidLNSCjB8JE+6fWpUPucEDDnnwoQqnXaWP+AWGAmlRtRJGwD8XV7/m+BONR5x53zgnIig0/ZOjOdKOYumoWt+KfFIS4db/cxylvz1cAozLitSXnZqspVmO8h5/xNx13OVGPgVMomVuo2e8LyXjCdDjQ66Y9J+7eQ+d8Fn69HgzR3yThlr7zI2gPsoTBXNFI9yjlML8BzJpC29/0uch27e0lPf2CrVBZPvfrcMMtLlcmx5FOghD8kwu+lCRFaqVUzjfjwBt/ENCgtJws7fs2isnOxETBByHkaPbYRl3FPwi28aVlWEQqGFMHxmGcybYqwfyNd7W5HyHhJgmhMS/LyGeIHM20Les5tdHlLCw+trTDagl/Wg+kOJxj1AjjInyUPtWkzL43n4xVqEFNNQarnormLc+TICA4TktztGMLB6EC1tW0+4R+IJ/3Qi96Ocp739FH4Soxm/cQMZ9OHO13Mjrm2LqfhaNUAYch4mcDYpRnxkagmFKLMdVuWtjsjnogjbeMJq5LE6RlSzcwXe2FXygPhKbGGalWH4nPhKSLF38IdiqFKWgp8jNNk641eN3V/nO9RUjDzxKApZVM8CO2JSGRsHPIVHYnqRjamze74CPx1EAI3SQ5zzbFtZB+dhOABHyWLfKiY3O87aeTOgGSZOLv5EJ7Xrxgts0YhBFR61usvRdH1MnXoby7j/AVwvtjODBJsPTheX3A1iVIKFcq7o6/QdQ25iKIYwU4+yvsdggo9vyxlwrvNk7i1Hj4EJNMirJdi6b7kAluNjVYoxnIUJfMaJE+XFYJaSB2vXkBhAPiA4dgd+GmwvK2Z0imyWl5TBz9gJwyc5l/B2Vj3K5YUsHTJZOztPMlLuDT7U6Q9VT9hP3MrLHMM+xjp/RUWHcRRYh8hOMonar7c+jXi91tKuUz/Vqu77ElOM80qAsc+2XOxp+IpBeafbS2/LALFScx29Ki2CCS2U0LLqMzmO3hjiZbS3zuXTktRkO60El4oKOpzgTCZlPAFbGkcB72M4AXOdne1ai8V0DvFZWQSU1tLCumY9A3buMOO+3jHuJSkRg7CqF9tYRKz95f+2U8B5fDs5Ik23vIy8FRD1ur1MwK8pnyrXdBTPc3PKL52eLb+ru3jHs0M6zLa3atjvJkFNtgMkyDCvjKdSsZsLC7Tsgp8jrbede0lAUPAJ2SHudtRh42AOJlK8I9WXm3pI/v7TQlxSz3V9wNIa/wDTLQUMsWNIwO++LGWt/Tvl9ZmO1/OZcya/Hp+v7eJmiYF4WEv+DhfgE3Aqqb23m0zeEnBuJyByP58EBCrcHfxv8oTZKuE/RFQEcGerZ1e9YCcx4EmOW5rHpMD2KMO4sdItHUmndVJYkcPfJcC1ueOSusU0r1vGnbMILLY7ez6GH/2VJXCYBro4eWHXcKdYD+JBcgy80/K8PPyL5uW3B2JINSPleJGrwLhvsox7jyLGfb94I5863XUTMfAzMCmsajPItkvhvJ8mRgVENO+R+XsaWIPKGhx8GFPB4x2iaY1B3sETRBcCXWmpinR0MioLMWITX1u7+UeOakpOjiOz8XkPOwTEWkiA+jozpnb+ZNmhbRnlM63jw/oBP3OXjNMSOF4Mts79jxYJ/vWTefwtKeiib5ZiHnpWkZt/q06M+3JZ/Fj0yfdlRz86oS6hrxUx1uMw6Zl1KKzAekF2gM5EN5IgoNsp1o47MSA91AcTJH2Swqhyk+zouQDVlNfx04MnyVl23YT+Dn+Vh+yJDhc86L4IKNFcT8ZfV2G9UKTH/Q1WHOCIpNVn7DSZp1CSVjrD45nnHHmmNWX3q/X87zWYaPmBmFztMDlevJSwS72PeARhNMl8SOopiuqZt9hy3ZxGCdc4LK42Eg/5yKHTlqq13s85Ay+oIECFQ1NdSx4Wp8mOt0yReXLpqw9iApoPkn5H1/st3vhr8sD7UTaHXtZ5uxMpNj7oI8Y9N8WbfVMMfHtx4fqJcVMn5A6veGBToIP19D064c+51+nuQkjN8eOOJ0HEjk9IZsSldbYBTsdkM+60DLych/4UcY0Hy9Gle0LFPl0st//imA+dfUMaEqaNKfLZozEkpnZWzOlnjErLBOtvnpqBd7aipmlhGycXeQDxGyFQI7zy/pjUybAq5OyfKcLl3j3g7H0XwRRInLkHQ8qx4XZiOVDWQyWL78iE9ePGYaLhs601OymGPnhL4l5rDvvLJvcNJqBNtVoXrWZFFNNCawrTG4fWWffQkRSmUtLG4oDvrWUdp3ACpEHnztuc6LyHR+UcOkmOArOKeBO1gAcdL+Z4/MxPlNdSS7r697VU88F1Aipp0sCXTu77G3zSQa1gMMFidr0pXqFEQvl178xGiDrIPkWMAHmAHhzA075cdv+FsmPXQ/VePzlG2sZ6BH4gL8xr2ZGMo5UTVcyn/Hm/4Cs/2k9hqlibfCvRTLIzJSYwn0Ja5iOE55FHJOiK9ie4KmqfEE2vgwKIQrdY93mXZfB5TEQbfPWcesAljrvt8cc3DunuSgOWHldk4Js5FV9JY0srkn6uBByw8pNUqRkbIeqd28viHyYLfxlMldQQ2blPw0TLw0oRN7XuqVKsGEHsgObc5Q0CdOy8Ms3TA8gq46k/cYmNKORJRJUvnyvjQBTNmGytU/qcedYf6gxLgoaYOc+rSmBr5S1Od9xgy6wQ+uJwS4+6Y4zOqZ0TjlVgZTkIYGHZR4d3neDZ8dbOtw2GapmzvKd6wcPindh12/vTvCIRDOV2W6u2O/NwueirVPHzDoq47hVMnvMNy7BGxOQmg59+C8qJLglp4gemCgnLDexsFTHEeVDOTajH+Hs0D/ARIH7f23JXd7Lus8l5KM4h3YKPtNBfXO69nXveKCROMso6oiishekFdFaies3qiYgeb4JJ0UwnnLyfD9gxhzisoS0D4gofW8X6l0Y8CKZbJIRJMWMLJFA8AYYHTgALa0/n+48E/I49qU6HU6qUYgKfVw4m4PZVyA5+CYYLP0hNu9DA/0m0XlrSGBQhIDAfU+B+JH7UfUrAdVDYu6wrPgHiCue+hlku23ry8xfI1xdasYfv8AksS8XQEUva81lVxpdj8MtfsbyQnLjuuRCjr0fsGkLOGY5ROgnCXOKX5mbKwBc7Z0lS1OZ6OeKs/aNVjI8VmV4cwim2+b2nO8b+plXsMB743vEAbheDONv6vDZydBgSIF0VhR2cHbhc5AKOCvcHRM5HipezCL8c88YGW5t/xBTeNAUc67QXeoln4kUp5w07OyklAnSuOjg7ez98YsdnToCFgCh9X6e1kkux/K3DiBrpuOO7Wu1midCPC8JqIa51qfAqmz61vAsCKrfGRtBZGwFDMJTOrQnOb49W0y1tB/c6QmxIerrg3ll/ekiR+zMRAnpzi5Qczo5Q2cSpkmsKYKSFlfG9FVNRJCl4dfivBhwPDsfQNPMtkGKsNm4ICVquWgWuRkMa+EUpBtn+hK+KEdQRxGsC8A7No6ELxF39NqD8DgxzK4/RG58vO+4bsnO7RQhevfKpIWe3Y2X37oZPBpkf4/6SnLPtrVz4xeK5DA94uI2jcXuEN4UIRXjHvJPVbMsrF52ISQddK4udFDpb5ELURDo7hfd5OasfjSmvOw9TWjpBXOlOztlsBL6eVlIexzSa65cToej5HpV3HP0cWBlDMR0s/4cxmDz4GEzQ8IgGX5NhZa/3y7Etp2ZbXl56oBj4cEyENokiEDvaOSOkoeEACimrTZbRegSUc6xo+pPy7zhMpDuNNr7TLWIOMeSbwDDdKsXK+FV9X+Cn9B4iXrCPBuhjBsEklX4YnTRFBUy2yQl2Z+yDT8KA4Eq1fQMqyvpiaImekX1vLfK9nYDUOinOzavWjnJNiKAg+GWwixP+/EepPGhXbzg+hGba2xK0VFTAZNtfFvQ6GOWMrhX87vMCzlAvYCrIlsPQSe/ARMC7iCGPxlATrwyggVYbm2LYX+0wskw3Ftl1f6PLiSSEFD8guC99mgKOmTiDu+dPKL9T42B8nawZlhuLnK07OG787/ClbZvqbA69ji3PVPhAPFRc03epHuGolnAYJg4UdMb+EVO7cJiabOWND6bjNwLcR3b0F0r4nX0dEbxl5Mx8F4aU0cG5vhuGunp8HRo3+ByCDyv8PXtYHTSziOswjfwIiKovTf0o/9S8gSM7uJ1q2hrDty5W8HEGRhgfS07nK0xnjEURZ/sLK5Qabkms5HDcy0UHp/Iua1ie4Ja+w2pQXabuDRyLLJLDkCpymG6Rv2DyzXlMfnoqJkj2Dkb83/7DHGbVgj/VoHO4WUJiGcs5ZZ9ZwjiCg7tdgBXq1LOr2TM4McoZ18VoSs/EL0O0G6adjKFT2n2Ucw0aFJppRX4rqUH+AsOFz2KeNy/ryG1S+Bymvltz3yQTRY+Dx0MCJO2t6p+xThXY5Aadv+UCGhaUizYZXYP9Q4pldhHjfkzNND0XPS4mWoSUJqsktHUJFVn1iCdj9l9ThGOC01kVh4ev7nkLG/gC/GKO8yks2fzeKgVtVCxytNGooPvq9xlbf90xTQ+Dct89Q8QnFVU08IX4QabtnLPTIxl5+npsszUq+B07Wx1KswSvCOn3zve7OhF0RQsY+EJr17Kb4I0B/oPJW/bOwByeZUkrP1Dm7+htNerLEvYnWIv/REsBVlFlA++LiXpuYEXHX7TE//vhiye0Jd1uKbWAOfhlpeX2vNo8g+7o1rJTvxhSdHKXmmd1DbwzJlL8QMDZEQwd9XwK2+f8Qrr9zqixGuZy0Y7KmXD1Bk9+yRW+HNNSbX7IcB58HKazIxbTrQfNc5lzLaPvKTvSYBo7yIZF0niL8hhXeUxKce8Mrb2wvP9PmDJgzX1TnTz4txSK8fewilFwUh32jr5Jxuay3F18qFVQkSW0ITh9uhSqa14VF93THm9tEVhyAcbdFyPZ6xIV9nL03hTB6Eb6nV1rDX1CSFMXEy2rrUjARR+Jz0SD4rJFYRI7+QamqCaJ9zHqsV3JjhzwVDnCuWvjE0wGpr0ui+R28CYxRu/fWKcDSZRxXxiSzti2RNnhLGOtDGp99yQ4Vbga2a2mS83Alzjf+xkjvJiL4SqdGUJI8OSXb9IpjuWqLsngvZ9O8xbMYEQ/FCQXZDsbk9P+Hc0j4xQJDuUC/lDgM7Mm6hQTR1N9RobueZTT89t+2C1Qamo6UfRDyvjZMbLbX0J4o4OZOsWR2NHh82cBvWnePfUA7QpaO+WiYPTDVia8hUx7/CIMRTi8YFKW5Ig+onm3Vq0cqzEu+jXOGRxHEAKUiRSXfw6+/nsWsIRC4lMTpujkVF0StWHgd2J0yEYXyetO0eklDsEla1gccibX3btGDPyAiN0b/E6iD+n0RmJFwrutNipGOL3cDgpoNKloQQP3mEZPE65RtgeqgEkJDe6vztA9dwW+s76+3JFtUrSwge9HcNcSD8fI+IJOLXEUXLKGTvg6dv2A1Snsx65oQQPfGpMvX0BzPrqHg2muVaZojo0yet9PYxR5D7fc8kN0OVATabLdi7jnYCqBfsLosyko2sVkXMbuexiGb96P7BF8an4H37aI6ojXN+oEndbY5++RGbz3K6zXF+lSoGYaHxSrDhuDoa1q9Vi8ufwBWDaj9/8H2Sjm6FKoDRe9T4xrNsAIMSqicZK6p/+VZVLUiIFvHuP8vS2wtk5pURwr4206FYpaOYO3jhEUUuOmJP75zToVilox8J5FWrh6uuhv6JRGYjhaZaeoMQPviWGovR5xjdcVcqxOaSTOkfFhnQpFrRh4dwppqkE4HJPfvE6nlCiaZjt5PVqnQ1ErBr5DkTPjCbLDa5tXYuW+X9epUFBDefDvMCV+vw95/xfJfWv+Oxr/C3TA0Hnv0OlQUCNpsrcJVxwZIYat3PPi6CCjGreiZlz0Thjdtfkh7w+Q8TKdykgcJeMknQpFLRn4yhgJ5BVD3l8T+BTTC1wRjvNRGStFDRr4msCvIt7/HVr7HQeryzhZp0JRSwbeynLVXZwBrKC7UlF4JKDPdCoU1GAUPaiKrBN+ixmNnlNUBWcyRvN7kE6Hopr4f+sXfBtiHr9HAAAAAElFTkSuQmCC';
+function recList(){
+  var out=[],bw={};try{bw=byWho()||{};}catch(e){}
+  EVALS.filter(function(e){return !e.guest&&e.k!=='tania';}).forEach(function(e){out.push({id:'ev-'+e.k,n:e.n,c:e.cargo,a:e.area,kind:'Jurado evaluador'});});
+  var gi=(bw.invitado&&bw.invitado.evals)||{};
+  ST.forEach(function(s){var f=lfFor(s),g=gi[s.id]||{},nm=(g.gn||'').trim()||(f.rep||'').trim(),emp=(g.ge||'').trim()||f.emp;
+    if(/por confirmar/i.test(emp)&&!nm)return;
+    out.push({id:'in-'+s.id,n:nm||('Representante de '+emp),c:(g.gc||'').trim()||f.cargo||'Representante de la empresa',a:emp,kind:'Evaluador invitado · '+s.n.split(' ')[0]+' '+(s.n.split(' ')[1]||''),miss:!nm});});
+  return out;
+}
+function recFecha(){return S.recFecha||'30 de noviembre de 2026';}
+function recHTML(r){
+  var logo=AL_LOGO();
+  return '<article class="recon"><div class="rc-frame"><div class="rc-head">'+(logo?'<img src="'+logo+'" alt="Universidad Anáhuac">':'')+'<div><b>Universidad Anáhuac Cancún</b><span>Escuela Internacional de Negocios</span></div></div>'+
+   '<p class="rc-otorga">otorga el presente</p><h2 class="rc-title">Reconocimiento</h2><p class="rc-a">a</p>'+
+   '<p class="rc-name">'+esc(r.n)+'</p><p class="rc-cargo">'+esc(r.c)+(r.a?' · '+esc(r.a):'')+'</p>'+
+   '<p class="rc-text">por su valiosa colaboración en la evaluación de las <b>Presentaciones Finales de Prácticas Profesionales</b> de la Licenciatura en Administración y Dirección de Empresas. Su experiencia, tiempo y retroalimentación contribuyen a la formación de líderes que trascienden.</p>'+
+   '<p class="rc-date">Cancún, Quintana Roo, a '+esc(recFecha())+'.</p>'+
+   '<div class="rc-sign"><img src="'+SIG_TANIA+'" alt="Firma de la Mtra. Tania Rivera Lozano"><span class="rc-line"></span><b>Mtra. Tania Rivera Lozano</b><span>Coordinadora de la Licenciatura en Administración y Dirección de Empresas</span><span>Escuela Internacional de Negocios</span></div></div></article>';
+}
+function viewRecon(){
+  var L=recList(),cur=L.filter(function(r){return r.id===S.recSel;})[0]||L[0];S.recSel=cur?cur.id:'';
+  var miss=L.filter(function(r){return r.miss;}).length;
+  var ctrl='<label class="f" for="recSel">Persona</label><select id="recSel" data-rec="sel">'+
+    '<optgroup label="Jurado">'+L.filter(function(r){return r.id.indexOf('ev-')===0;}).map(function(r){return '<option value="'+r.id+'"'+(r.id===S.recSel?' selected':'')+'>'+esc(r.n)+'</option>';}).join('')+'</optgroup>'+
+    '<optgroup label="Evaluadores invitados de empresa">'+L.filter(function(r){return r.id.indexOf('in-')===0;}).map(function(r){return '<option value="'+r.id+'"'+(r.id===S.recSel?' selected':'')+'>'+esc(r.n)+'</option>';}).join('')+'</optgroup></select>'+
+    '<label class="f" for="recFecha">Fecha del reconocimiento</label><input type="text" id="recFecha" data-rec="fecha" value="'+esc(recFecha())+'">'+
+    '<button class="btn primary" data-act="rec-print" data-v="one">'+ic('download',18)+'Imprimir o guardar en PDF</button>'+
+    '<button class="btn" data-act="rec-print" data-v="all">'+ic('zip',18)+'Todos los reconocimientos ('+L.length+')</button>'+
+    '<p class="muted small" style="margin:0">En la ventana de impresión elige <b>Guardar como PDF</b>, orientación horizontal. Los nombres de los invitados de empresa salen de su firma en Evaluar o de <b>Cartas → Representantes de empresa</b>.</p>'+
+    (miss?'<div class="notice">'+ic('info',18)+'<span>'+miss+(miss===1?' invitado aún no tiene':' invitados aún no tienen')+' nombre; se muestra «Representante de la empresa». Escríbelo en Representantes de empresa.</span></div>':'');
+  return '<div class="lgrid"><aside class="card stack">'+ctrl+'</aside><div style="min-width:0"><div class="rec-prev">'+(cur?recHTML(cur):'')+'</div></div></div>';
+}
+app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.rec)return;
+  if(t.dataset.rec==='sel'){S.recSel=t.value;render();}
+  else if(t.dataset.rec==='fecha'){S.recFecha=t.value.trim()||'30 de noviembre de 2026';render();}});
+app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='rec-print'){if(!isCoord())return;var L=recList(),sel=b.dataset.v==='all'?L:L.filter(function(r){return r.id===S.recSel;});
+    printBox(sel.map(recHTML).join(''),'p-rec');}
+  else if(a==='gorec'){S.ltab='rec';S.tab='cartas';try{history.replaceState(null,'','#cartas');}catch(x){}render();window.scrollTo(0,0);}
+});
+
 function viewCartas(){
   var dis=S.dwn?'':' disabled';
+  if(S.ltab==='rec'&&!isCoord())S.ltab='emp';
+  var recBtn=isCoord()?'<button data-act="ltab" data-v="rec" aria-pressed="'+(S.ltab==='rec')+'">'+ic('award',18)+'Reconocimientos</button>':'';
+  var segs='<div class="row"><div class="segs" role="group" aria-label="Tipo de carta"><button data-act="ltab" data-v="emp" aria-pressed="'+(S.ltab==='emp')+'">'+ic('building',18)+'Representantes de empresa</button><button data-act="ltab" data-v="eva" aria-pressed="'+(S.ltab==='eva')+'">'+ic('award',18)+'Evaluadores invitados</button>'+recBtn+'</div></div>';
+  if(S.ltab==='rec')return '<div class="stack">'+segs+viewRecon()+'</div>';
   var ctrl;
   if(S.ltab==='emp'){
     var s=stById(S.lsid), f=lfFor(s);
@@ -1419,7 +1497,7 @@ function viewCartas(){
     ctrl='<label class="f" for="leva">Evaluador invitado</label><select id="leva" data-sel="leva">'+EVALS.filter(function(e){return e.inv;}).map(function(e){return '<option value="'+e.k+'"'+(e.k===S.leva?' selected':'')+'>'+esc(e.n)+'</option>';}).join('')+'</select>';
   }
   ctrl+='<label class="f" for="lfecha">Fecha de la carta</label><input type="text" id="lfecha" data-lfecha="1" value="'+esc(S.fecha||today())+'">';
-  return '<div class="stack"><div class="row"><div class="segs" role="group" aria-label="Tipo de carta"><button data-act="ltab" data-v="emp" aria-pressed="'+(S.ltab==='emp')+'">'+ic('building',18)+'Representantes de empresa</button><button data-act="ltab" data-v="eva" aria-pressed="'+(S.ltab==='eva')+'">'+ic('award',18)+'Evaluadores invitados</button></div></div>'+
+  return '<div class="stack">'+segs+
    (S.dwn?'':'<div class="notice">'+ic('info',18)+'<span>La descarga de archivos Word no está disponible en este navegador.</span></div>')+
    '<div class="lgrid"><aside class="card stack">'+ctrl+
    '<button class="btn primary" data-act="dl"'+dis+'>'+ic('download',18)+'Descargar esta carta (.docx)</button>'+
@@ -1592,7 +1670,7 @@ function coordParts(){
   return {top:top,evento:evento,horario:horario,practicantes:practicantes,jurado:jurado,rubrica:rubrica,firmas:firmas,datos:datos};
 }
 function viewCoord(){var P=coordParts();if(!P)return '<div class="card"><h2 style="font-size:24px">Sección reservada a la coordinación</h2><p class="muted">Solo la coordinadora del programa puede editar esta sección.</p></div>';
-  return '<div class="stack">'+unpubBar()+P.top+'<div class="secbar"><button class="btn dark" data-act="gotab" data-t="seguimiento">'+ic('chart',18)+'Ver seguimiento de evaluadores</button><button class="btn" data-act="gotab" data-t="accesos">'+ic('qr',18)+'Ligas y códigos QR</button></div>'+P.evento+P.horario+P.practicantes+P.jurado+P.rubrica+P.firmas+P.datos+'</div>';}
+  return '<div class="stack">'+unpubBar()+P.top+'<div class="secbar"><button class="btn dark" data-act="gotab" data-t="seguimiento">'+ic('chart',18)+'Ver seguimiento de evaluadores</button><button class="btn" data-act="gotab" data-t="accesos">'+ic('qr',18)+'Ligas y códigos QR</button><button class="btn primary" data-act="gorec">'+ic('award',18)+'Reconocimientos del jurado</button></div>'+P.evento+P.horario+P.practicantes+P.jurado+P.rubrica+P.firmas+P.datos+'</div>';}
 var EDITMAP={programa:['evento','horario','practicantes'],evaluar:['jurado'],resultados:['firmas'],reportes:['firmas'],rubrica:['rubrica'],cartas:['jurado','practicantes'],accesos:['jurado']};
 function editDock(){
   if(!S.editMode||!isCoord()||!EDITMAP[S.tab])return '';
@@ -2006,7 +2084,7 @@ app.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset
 app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
   if(a==='al-wa'){var u='https://wa.me/?text='+encodeURIComponent(alMsg());var w=window.open(u,'_blank','noopener');if(!w)location.href=u;}
   else if(a==='al-copy'){var m=alMsg();(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){toast('Mensaje copiado');},function(){toast('No se pudo copiar; selecciona el texto y cópialo');});}
-  else if(a==='al-print'){document.body.classList.add('pf');setTimeout(function(){try{window.print();}catch(x){}setTimeout(function(){document.body.classList.remove('pf');},500);},50);}
+  else if(a==='al-print'){var fl=document.getElementById('flyer');if(fl)printBox(fl.outerHTML,'p-fl');}
 });
 try{S.alMe=localStorage.getItem('pp-alumno')||'';}catch(e){}
 
