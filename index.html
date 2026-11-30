@@ -1970,12 +1970,13 @@ var WA={};try{WA=JSON.parse(localStorage.getItem('pp_wa')||'{}')||{};}catch(e){W
 function waKey(k,sid){return k+(sid?'-'+sid:'');}
 function waSave(){try{localStorage.setItem('pp_wa',JSON.stringify(WA));}catch(e){}}
 function waPhone(v){var d=String(v||'').replace(/\D/g,'');if(d.length===10)d='52'+d;else if(d.length===13&&d.slice(0,3)==='521')d='52'+d.slice(3);return d;}
+var WA_FECHA='lunes 30 de noviembre de 2026'; /* fecha fija en los mensajes de WhatsApp */
 function waMsg(k,sid){
   var e=evByK(k),url=evLink(e,sid),ven=S.sched.venue;
   if(sid){var st=stById(sid),lf=S.lf[sid]||{},rep=lf.rep||st.rep||'',emp=lf.emp||st.e;
-    return 'Estimado(a) '+(rep||'representante de '+emp)+':\n\nLe saludo con gusto de parte de la Universidad Anáhuac Cancún. Le compartimos su liga personal para evaluar la presentación final de Prácticas Profesionales de *'+st.n+'*, el '+dayLabel(st.d)+' a las '+st.h+' h, en '+ven+'.\n\n'+url+'\n\nAl abrirla desde su celular solo escriba su nombre y cargo, y califique con la rúbrica. Su evaluación forma parte de la calificación final.\n\nMuchas gracias por su apoyo.\nMtra. Tania Rivera Lozano\nCoordinación de Administración y Dirección de Empresas · EIN';}
+    return 'Estimado(a) '+(rep||'representante de '+emp)+':\n\nLe saludo con gusto de parte de la Universidad Anáhuac Cancún. Le compartimos su liga personal para evaluar la presentación final de Prácticas Profesionales de *'+st.n+'*, el *'+WA_FECHA+'* a las '+st.h+' h, en '+ven+'.\n\n'+url+'\n\nAl abrirla desde su celular solo escriba su nombre y cargo, y califique con la rúbrica. Su evaluación forma parte de la calificación final.\n\nMuchas gracias por su apoyo.\nMtra. Tania Rivera Lozano\nCoordinación de Administración y Dirección de Empresas · EIN';}
   var f=ST[0];
-  return 'Hola, '+e.s+':\n\nTe comparto tu acceso personal para evaluar las presentaciones finales de Prácticas Profesionales de ADE'+(f?', el '+dayLabel(f.d)+' a partir de las '+f.h+' h, en '+ven:'')+'.\n\n'+url+'\n\nAl abrirla ya aparece tu nombre seleccionado; también puedes guardar avance y firmar cada evaluación.\n\n¡Gracias por acompañarnos!\nMtra. Tania Rivera Lozano';
+  return 'Hola, '+e.s+':\n\nTe comparto tu acceso personal para evaluar las presentaciones finales de Prácticas Profesionales de ADE'+', el *'+WA_FECHA+'* a partir de las '+(f?f.h:'08:00')+' h, en '+ven+'.\n\n'+url+'\n\nAl abrirla ya aparece tu nombre seleccionado; también puedes guardar avance y firmar cada evaluación.\n\n¡Gracias por acompañarnos!\nMtra. Tania Rivera Lozano';
 }
 function openWA(k,sid){
   var ph=waPhone(WA[waKey(k,sid)]),u='https://wa.me/'+(ph||'')+'?text='+encodeURIComponent(waMsg(k,sid));
