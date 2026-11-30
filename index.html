@@ -222,6 +222,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:60
 .pqlist li{counter-increment:pq;position:relative;padding:12px 14px 12px 52px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
 .pqlist li::before{content:counter(pq);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .pqlist p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.pqa{margin-top:8px}.pqa summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--accent-deep);min-height:32px}.pqa p{margin:6px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:8px;font-size:15px;line-height:1.55}
 .pqtag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .crit-h h3{font-size:20px}
 .crit-h .pts{margin-left:auto;text-align:right;white-space:nowrap;font-size:14px;color:var(--muted)}
@@ -2231,99 +2232,99 @@ var PROY={
   r:'Analiza los registros de seguimiento de Manuales de Organización y de Procedimientos de la Dirección de Desarrollo Administrativo e Innovación y diseña un control con folio único, historial de revisiones y avisos al guardar (demostración con datos ficticios).',
   k:['86 y 88 registros sin conciliar','62 de 86 estatus MO vacíos (72.1 %)','EFI 2.15 · EFE 2.50','Opción A: mejora de procesos'],
   q:[
-   ['c3','¿Los 62 de 86 estatus vacíos reflejan falta de captura o falta de avance en los manuales?'],
-   ['c3','¿Cómo conciliarías los registros de 86 y 88 entradas antes de migrarlos?'],
-   ['c3','¿Qué falta para que tu prototipo funcione con datos reales en la Dirección?'],
-   ['c2','¿Con qué criterio asignaste los pesos de tus matrices EFI y EFE?'],
-   ['c1','¿Qué cambia al proponer una mejora en un organismo público y no en una empresa privada?'],
-   ['c4','¿Qué aprendiste al trabajar solo con documentos y una entrevista escrita?']]},
+   ['c1','¿Cuál era el problema principal en el área y cómo lo detectaste?','El seguimiento de los Manuales de Organización y de Procedimientos estaba disperso entre hojas de cálculo, oficios y correos, por lo que era difícil reconstruir el historial de cada revisión. Lo detectó con una entrevista escrita (5 de noviembre) y el análisis de los archivos STATUS DAI y Estatus herramientas DAI.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','Conteo y análisis de registros (62 de 86 estatus MO vacíos, 72.1 %), FODA con estrategias FO, DO, FA y DA, matrices EFI (2.15) y EFE (2.50) y mapeo del proceso actual y del propuesto.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Un control con folio único por manual que vincula revisiones, observaciones, oficios y evidencias, actualiza el estado al guardar y avisa a quien debe actuar. Entregó un prototipo de cinco hojas (Proyectos, Observaciones, Oficios, Indicadores e Instructivo) con datos ficticios.'],
+   ['c3','¿Cómo sabrá el IMDAI si la propuesta funciona?','Con tres indicadores: integridad de los campos obligatorios, cobertura de responsable y vinculación de cada movimiento a su folio. La línea base es su diagnóstico; los beneficios se plantean como esperados, no comprobados.'],
+   ['c2','¿Qué se necesita para implementarla?','Conciliar los dos registros (86 y 88 entradas), acordar un catálogo de estados, una base de datos institucional con cuentas por rol, respaldos, un canal autorizado para los avisos y la autorización de la Dirección.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','A reconocer los límites de los datos antes de interpretarlos (un campo vacío no es un incumplimiento), a adaptar herramientas empresariales al sector público y a sustentar una propuesta con evidencia documental.']]},
  zeltzin:{t:'Propuesta de mejora del proceso de Atención a Clientes',sub:'Corporativo Milenium · desarrollos inmobiliarios sustentables',f:'zeltzin.pdf',pg:17,
   r:'Ordena la atención de leads y clientes activos con el CRM GoHighLevel, la digitalización de expedientes, un manual de procedimientos y una matriz de autorizaciones para no depender del Director General en casos rutinarios.',
   k:['Respuesta: 48–72 h → 3–24 h','411 expedientes digitalizados','CRM al 78 %','EFI 2.23 · EFE 2.94'],
   q:[
-   ['c3','¿Con cuántos casos y en qué periodo mediste la reducción del 77.5 % en el tiempo de respuesta?'],
-   ['c2','Da un ejemplo de caso que ya resuelve el equipo y otro que sigue escalando al Director General.'],
-   ['c3','¿Qué falta para llevar el CRM del 78 % al 100 %?'],
-   ['c3','¿Cuánto costaría la plaza de atención a clientes que sugieres contratar?'],
-   ['c2','¿Cómo protegen los datos personales de los 411 expedientes digitalizados?'],
-   ['c4','¿Qué reto te implicó proponer cambios en una empresa familiar?']]},
+   ['c1','¿Cuál era el problema principal en el área y cómo lo detectaste?','En Corporativo Milenium cada contacto lo atendía quien estuviera disponible (cerca del 95 % de los casos), sin responsable fijo, con información en Excel, WhatsApp y expedientes físicos, y casi todo dependía de la autorización del Director General; las soluciones tardaban de uno a tres días. Lo detectó por observación directa en el área.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','FODA, matrices EFI (2.23) y EFE (2.94) con estrategias derivadas, ingeniería de procesos, un manual de procedimientos y un tablero de indicadores de control.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Implementar el CRM GoHighLevel, digitalizar expedientes, rediseñar el flujo con roles definidos, crear una matriz de respuestas preautorizadas para que solo las excepciones lleguen al Director General y sugerir personal dedicado a atención a clientes.'],
+   ['c3','¿Qué resultados lograste?','El tiempo de respuesta pasó de 48–72 h a 3–24 h (reducción estimada de 77.5 %), se digitalizaron 411 expedientes, las listas de pago se actualizaron al 100 % y el CRM lleva 78 % de avance. Se medirá con registro de contactos, asignación de responsable, respuesta en 3 h y cierre documentado.'],
+   ['c2','¿Qué falta para consolidar la propuesta?','Terminar el CRM, lograr que el equipo registre el 100 % de los contactos, que Dirección apruebe la matriz de autorizaciones y presupuestar la contratación sugerida (el documento no presenta su costo; una buena respuesta lo estima).'],
+   ['c4','¿Qué aprendiste en tus prácticas?','A mirar el área con una perspectiva crítica fuera de la rutina, a separar intereses personales al trabajar en una empresa familiar y a medir con números para que las aportaciones sean creíbles.']]},
  luciana:{t:'Plataforma digital para la planificación y el control logístico en fechas de alta demanda',sub:'LOX Intercaribe · AiON Drone Shows',f:'luciana.pdf',pg:26,
   r:'A partir del 15 de septiembre (siete shows simultáneos y más de 500 drones de aliados externos), diagnostica fallas de coordinación, inventario, aduanas y kits, y propone el piloto web AiON Logistics Control como plan maestro de logística y operaciones.',
   k:['7 shows en un día','+500 drones externos','3 drones enviados por error','Piloto web · reingeniería'],
   q:[
-   ['c3','¿Cuál fue la incidencia más grave del 15 de septiembre y qué módulo de la plataforma la evita?'],
-   ['c3','¿Qué control concreto impide repetir el envío por error de drones a Monterrey?'],
-   ['c2','¿Cómo distinguirá la plataforma los drones propios de los de aliados externos?'],
-   ['c3','¿Cuánto costaría desarrollar y mantener la plataforma?'],
-   ['c2','¿Por qué una plataforma nueva y no ampliar el uso de Asana?'],
-   ['c4','¿Qué aprendiste al vivir un show desde el campo?']]},
+   ['c1','¿Cuál era el problema principal en la empresa y cómo lo detectaste?','La coordinación logística en fechas de alta demanda. El 15 de septiembre AiON operó siete shows simultáneos con más de 500 drones de aliados: hubo información dispersa, tres drones enviados por error a Monterrey, faltantes en kits (un show sin Starlink), licencias tardías y viajes sin claridad. Lo detectó participando en un show y en las reuniones de logística sobre los otros seis.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','Un diagnóstico por área con problema, riesgo y control propuesto, FODA, cadena de valor, mapeo del proceso actual y propuesto, objetivos con metas e indicadores y reingeniería de procesos.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','AiON Logistics Control, un piloto web que funciona como plan maestro: registro de shows (manual o desde Asana), capacidad de drones por fecha, responsables, itinerarios, listas de verificación de kits, seguimiento de licencias, retorno de equipos y comparación de gastos.'],
+   ['c3','¿Cómo se medirá si funciona?','Con metas como 100 % de shows con ficha completa, 100 % de kits con doble verificación, conciliación de equipos después de cada show y menos incidencias repetidas en fechas pico.'],
+   ['c2','¿Qué se necesita para implementarla?','Autorización de la dirección general, presupuesto de desarrollo y mantenimiento (el documento no lo presenta; una buena respuesta lo estima), integración con Asana, responsables definidos y capacitación del equipo.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','Que una operación puede salir bien y aun así tener áreas de mejora, que confirmar una venta compromete todo el sistema operativo y que una plataforma no basta sin un proceso claro, información confiable y capacitación.']]},
  camila:{t:'Reestructuración de identidad empresarial, estandarización operativa y estrategia de branding',sub:'Cancelería Alemana Cancún · distribuidor Kömmerling',f:'camila.pdf',pg:17,
   r:'Dota a la empresa de filosofía propia, organigrama, perfiles de puesto y 5 guías operativas, y rescata su marca frente al proveedor: de 5 nombres comerciales a 1, metodología de publicación y automatización con CRM, WhatsApp Business y chat con IA.',
   k:['6 colaboradores + 4 áreas externas','5 nombres → 1 marca','+2,713.7 % visualizaciones','Primer contacto −95 %'],
   q:[
-   ['c3','¿Cuántos prospectos o ventas generó el aumento de 2,713.7 % en visualizaciones?'],
-   ['c3','¿Cuánto cuesta implementar el CRM, WhatsApp Business y el chat con IA?'],
-   ['c3','¿De dónde sale la conversión del 13.3 % con la que la propuesta se paga sola?'],
-   ['c1','¿Cómo convenciste a la dirección de separar su marca de Kömmerling?'],
-   ['c3','¿Cómo medirás que las 5 guías operativas realmente se usan?'],
-   ['c4','¿Qué competencia desarrollaste al pasar de atención a clientes a recursos humanos y branding?']]},
+   ['c1','¿Cuál era el problema principal en la empresa y cómo lo detectaste?','Cancelería Alemana Cancún, con 26 años, operaba por inercia: sin filosofía propia, organigrama ni perfiles de puesto, con toda su comunicación centrada en Kömmerling, cinco nombres comerciales distintos y una cartera de clientes sin sistematizar. Lo detectó con observación, entrevistas con la dirección y el análisis de cotizaciones e historial de clientes.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','PESTEL, las 5 fuerzas de Porter con benchmarking de competidores, detección de necesidades de capacitación (DNC), diseño organizacional y teoría de identidad corporativa y branding (Costa, Capriotti, Lencioni).'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Dos etapas: primero misión, visión, valores, organigrama, perfiles de puesto, 5 guías operativas, manual de bienvenida y contratos; después una marca unificada, metodología de publicación en redes, CRM, WhatsApp Business y chat con IA.'],
+   ['c3','¿Qué resultados lograste?','De 5 nombres a 1 marca, el 100 % del equipo alineado a una misma filosofía, +2,713.7 % en visualizaciones de Instagram en un trimestre y un primer contacto que baja de 60 a menos de 3 minutos, con un ahorro de 5 a 8 horas semanales.'],
+   ['c2','¿Qué falta para consolidar la propuesta?','Validar las guías con la dirección, implementar el CRM y la automatización (el documento no detalla su costo; una buena respuesta lo da), incorporar Reels y aplicar la medición semanal de desempeño.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','Creció de atención a clientes a recursos humanos y marca, aplicó la carrera de forma integral y comprobó que identidad, procesos y herramientas digitales son la base para que una PyME pueda crecer.']]},
  bruno:{t:'Optimización y control de probadores en piso de venta',sub:'Ultrafemme (Grupo Ultra) · Departamento de Compras',f:'bruno.pdf',pg:18,
   r:'Propone cerrar la "brecha del 50 %" de trazabilidad de los probadores en el piso de venta con RFID, anaqueles con sensores de peso, flujos en Power Automate e IA para reponer con datos, con un piloto de 10 semanas en Luxury Avenue La Isla.',
   k:['Trazabilidad 50 % → 100 %','Desabasto: 5 a 12 días','4–6 h semanales de conteo','Piloto de 10 semanas'],
   q:[
-   ['c3','¿Cómo calculaste la trazabilidad del 50 %?'],
-   ['c3','¿Cuánto costaría el piloto de 10 semanas en Luxury Avenue La Isla?'],
-   ['c2','Si los probadores son 3 a 6 % del presupuesto de compras, ¿se justifica RFID e IA o hay una opción más sencilla para empezar?'],
-   ['c2','¿Cómo lograrías que los asesores de belleza cumplan con el resguardo de envases vacíos?'],
-   ['c1','¿Quién en Grupo Ultra tendría que aprobar el piloto?'],
-   ['c4','¿Qué parte del proyecto hiciste tú directamente como becario?']]},
+   ['c1','¿Cuál era el problema principal en el área y cómo lo detectaste?','En Ultrafemme los probadores pierden su seguimiento al pasar de la bodega al piso de venta: trazabilidad de 50 %, desabastos de 5 a 12 días, 4 a 6 horas semanales de conteos manuales y compras por intuición. Lo detectó con observación en Compras y una entrevista con el Brand Manager.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','Diagrama de Ishikawa (6M), árbol de problemas, red PERT del ciclo de abastecimiento e indicadores clave de desempeño.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Registrar el alta en mostrador con RFID o una app conectada al ERP, anaqueles con sensores de peso, resguardo de envases vacíos, reposición automática con Power Automate y apoyo de IA (agentes, visión computacional, modelos predictivos y Copilot).'],
+   ['c3','¿Cómo se medirá si funciona?','Con un piloto de 10 semanas en Luxury Avenue La Isla y cuatro KPI; la meta es llegar a 100 % de trazabilidad, reducir el desabasto y eliminar los conteos manuales.'],
+   ['c2','¿Qué se necesita para implementarla?','Aprobación de la dirección comercial, integración con el ERP, inversión en tecnología (el documento no la cuantifica; una buena respuesta estima costo y retorno y considera empezar con una app de escaneo) y capacitación de los asesores.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','A ver el probador como una inversión comercial y no como gasto, a pasar de compras reactivas a decisiones con datos y a presentar una propuesta a un Brand Manager.']]},
  karime:{t:'Equipo de soporte administrativo para el Call Center de Ventas',sub:'America Car Rental · Gerencia nacional de Reservaciones',f:'karime.pdf',pg:15,
   r:'Propone contratar dos auxiliares administrativos (7:00–15:00 y 15:00–23:00) que absorban confirmaciones de llegada, modificaciones y ligas de pago, para que los asesores se concentren en vender; incluye flujo, protocolo de transferencia y cuadro de mando.',
   k:['2 plazas · 2 turnos','Entrevista: 14 nov 2026','EFI 2.65 · EFE 2.65','Piloto de 8 semanas'],
   q:[
-   ['c3','¿Cuánto tiempo al día dedica un asesor a confirmaciones, modificaciones y ligas de pago?'],
-   ['c3','¿Cuánto cuesta al mes cada auxiliar y en cuántos meses se recupera?'],
-   ['c2','¿Por qué contratar dos personas y no automatizar confirmaciones y ligas de pago?'],
-   ['c3','¿Cómo evitas que se pierda una reservación en el cambio de turno de las 15:00?'],
-   ['c2','¿Qué indicador decidirá si la propuesta se mantiene después del piloto?'],
-   ['c4','¿Qué harías diferente si empezaras el proyecto otra vez?']]},
+   ['c1','¿Cuál era el problema principal en el área y cómo lo detectaste?','En el Call Center de Ventas de America Car Rental los asesores vendían y además hacían confirmaciones, modificaciones y ligas de pago, lo que les quitaba tiempo de venta. Lo detectó en una entrevista con el gerente nacional de Reservaciones (14 de noviembre) y el análisis del proceso.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','FODA, matrices EFE (2.65) y EFI (2.65), mapeo de procesos, diseño organizacional con las funciones administrativas y un cuadro de mando con KPI.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Contratar dos auxiliares administrativos (7:00–15:00 y 15:00–23:00) para las gestiones posteriores a la venta, con un protocolo de transferencia y escalamiento; ventas conserva la atención, el cierre y la carga inicial.'],
+   ['c3','¿Cómo se medirá si funciona?','Con tiempo comercial, productividad, gestiones resueltas en plazo, casos devueltos, conversión y viabilidad (costo frente a horas recuperadas), con línea base en la semana 1 de un piloto de 8 semanas.'],
+   ['c2','¿Qué se necesita para implementarla?','Presupuesto de salario, prestaciones y cargas, reclutamiento en las semanas 3 y 4 y revisión legal de los horarios. Según el proyecto la inversión se recupera con cinco o seis servicios adicionales, cifra que debe validarse con el costo real.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','Que una propuesta debe justificarse en costo y tiempo, no solo describir el problema, y a diagnosticar un proceso a partir de entrevistas.']]},
  jean:{t:'Optimización de la cadena de suministro y control en el uso de los materiales',sub:'Taller Pro Arquitectos · presentación de 17 diapositivas',f:'jean.pdf',o:'jean.pptx',ol:'PowerPoint original',pg:17,
   r:'Diseña un sistema que controla los materiales desde la requisición hasta su uso en obra: matriz ponderada de proveedores, RACI, triple verificación, Kardex digital y KPI; estima un ahorro de 5.4 % en el proyecto Aqua y lo plantea como consultoría.',
   k:['Ahorro Aqua: $16,790 (5.4 %)','Inversión año 1: $87,000','Recuperación: 18 meses','EFI 2.10 · EFE 2.50'],
   q:[
-   ['c3','¿El ahorro de $16,790 en el proyecto Aqua ya ocurrió o es una proyección?'],
-   ['c3','¿Cómo pasas de $16,790 por semestre a $6,000 de ahorro al mes?'],
-   ['c3','¿Qué datos de tu presentación son reales y cuáles son ilustrativos?'],
-   ['c2','¿Cómo justificarías ante la dirección elegir un proveedor que no es el más barato?'],
-   ['c3','¿Quién registra el Kardex en obra y cómo aseguras que lo haga?'],
-   ['c4','¿Quién sería el primer cliente de tu consultoría y por qué?']]},
+   ['c1','¿Cuál era el problema principal en la empresa y cómo lo detectaste?','Taller Pro Arquitectos (fundada en 2022, con 10 proyectos) creció más rápido que sus procesos: compras sin centralizar, proveedores sin método de comparación y sin registro de entradas, salidas y uso de materiales. Lo detectó con observación y un diagnóstico de adquisiciones y suministro.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','FODA, EFI (2.10) y EFE (2.50), Ishikawa, flujo AS-IS y TO-BE, matriz ponderada de proveedores, RACI, KPI, proyección financiera y derecho laboral (LFT y NOM-006-STPS).'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Un procedimiento de 8 etapas, desde identificar necesidades hasta supervisar el consumo: requisición por proyecto, evaluación de proveedores, triple verificación (pedido = recibido = facturado), Kardex digital y tablero de KPI.'],
+   ['c3','¿Qué resultados esperas?','En el proyecto Aqua estima un ahorro de $16,790 (5.4 %) sobre $312,040 en materiales, y se medirá con desperdicio, entregas a tiempo, variación de precios y cumplimiento del presupuesto.'],
+   ['c2','¿Cuánto cuesta y cómo se recupera?','Implementación de $45,000 más $3,500 mensuales de seguimiento ($87,000 el primer año), con recuperación en 18 meses en el escenario base; requiere capacitar a residentes y almacén.'],
+   ['c4','¿Qué aprendiste en tus prácticas?','Que un consultor no solo identifica problemas, sino que desarrolla soluciones que se implementan y se miden, aplicando administración, finanzas, operaciones y derecho laboral.']]},
  christopher:{t:'Optimización del embudo de conversión digital y fidelización de clientes con IA y automatización',sub:'What To Do In Cancun · agencia de viajes en línea',f:'christopher.pdf',o:'christopher.docx',ol:'Word original',pg:33,
   r:'Diagnostica por qué, con 4.9/5 y unos 30,000 viajeros al año, buena parte de las ventas pasa por plataformas que cobran 20 a 30 % de comisión, y propone 4 líneas: español y buscadores, agente de IA en WhatsApp, postventa automatizada y analítica.',
   k:['Piloto 3 meses: $43,202','Año 1: $89,138','Equilibrio: 241 viajeros (0.80 %)','Meta: +5 pp reservas directas'],
   q:[
-   ['c3','¿Cuál es el supuesto más débil de tu punto de equilibrio de 241 viajeros?'],
-   ['c3','Sin los datos internos de reservas por canal, ¿cómo medirás la meta de +5 puntos?'],
-   ['c2','¿Qué pasa si el agente de IA cotiza mal un precio o una disponibilidad?'],
-   ['c2','¿Por qué empezar por el español si Estados Unidos y Canadá suman más llegadas?'],
-   ['c1','¿Recomiendas dejar plataformas como GetYourGuide o negociar con ellas?'],
-   ['c4','¿Qué aprendiste al corregir tu idea de que el sitio no tenía versión en español?']]}
+   ['c1','¿Cuál era el problema principal en la empresa y cómo lo detectaste?','What To Do In Cancun tiene 4.9 de 5 y unos 30,000 viajeros al año, pero buena parte de sus ventas pasa por plataformas que cobran 20 a 30 % de comisión: no captura, no mide ni retiene a sus clientes. Lo detectó con una auditoría propia del sitio y cifras oficiales y de la industria.'],
+   ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','Ishikawa, FODA, EFI (2.32) y EFE, PESTEL, mapeo AS-IS y TO-BE, RACI, tablero de semáforo y punto de equilibrio.'],
+   ['c3','¿En qué consiste tu propuesta de mejora?','Cuatro líneas: sitio completo en español y posicionamiento en buscadores, un agente de IA en WhatsApp que cotiza y reserva las 24 horas, captura de clientes con CRM y postventa automatizada, y analítica con GA4 y Looker Studio.'],
+   ['c3','¿Cómo se medirá si funciona?','La meta es aumentar 5 puntos porcentuales las reservas directas al 28 de febrero de 2027; las líneas base internas se fijan en la semana 1 con los datos solicitados a la empresa (Anexo C).'],
+   ['c2','¿Cuánto cuesta y cómo se recupera?','Piloto de 3 meses de $43,202 y primer año de $89,138; con un ahorro de $370 de comisión por viajero, se recupera con 241 viajeros (0.80 % del total anual).'],
+   ['c4','¿Qué aprendiste en tus prácticas?','Primero medir y después proponer, marcar como hipótesis lo que no se puede probar, y que la IA solo aporta valor con un proceso claro y una persona que revise.']]}
 };
 var PQ_GEN=[
- ['c1','¿Cuál era el problema principal del área y cómo lo detectaste?'],
- ['c2','¿Qué materia de la carrera aplicaste más y en qué tarea?'],
- ['c3','¿Qué resultado medible dejaste en la empresa?'],
- ['c3','¿Cuánto cuesta tu propuesta y en cuánto tiempo se recupera?'],
- ['c2','Si la empresa solo pudiera aplicar una parte de tu propuesta, ¿cuál elegirías?'],
- ['c4','¿Qué competencia profesional te falta fortalecer?']];
+ ['c1','¿Cuál era el problema principal del área y cómo lo detectaste?','Una buena respuesta nombra un problema concreto del área, explica cómo afectaba a la empresa y menciona la fuente: observación, entrevistas o datos.'],
+ ['c2','¿Qué herramientas de la carrera aplicaste en el diagnóstico?','Debe mencionar herramientas como FODA, EFI y EFE, Ishikawa o mapeo de procesos y explicar qué conclusión obtuvo de cada una.'],
+ ['c3','¿En qué consiste tu propuesta de mejora?','Debe describir la propuesta en pocas palabras y relacionarla directamente con el problema detectado.'],
+ ['c3','¿Cómo se medirá si funciona?','Debe dar al menos un indicador con su fórmula, la situación actual y una meta.'],
+ ['c2','¿Qué se necesita para implementarla y cuánto cuesta?','Debe mencionar responsables, recursos, un costo aproximado y en cuánto tiempo se recupera la inversión.'],
+ ['c4','¿Qué aprendiste en tus prácticas?','Debe identificar una competencia que desarrolló y una que necesita fortalecer, con un ejemplo concreto.']];
 function projUrl(f){return (ON_WEB?'':BASE_URL)+'proyectos/'+f;}
 function projBox(s){
   if(!s)return '';
   var p=PROY[s.id], fn=esc(s.n.split(' ')[0]);
   function crit(id){var c=CRIT.filter(function(x){return x.id===id;})[0];return c?c.t:'';}
-  function qs(list){return '<ol class="pqlist">'+list.map(function(q){return '<li><p>'+esc(q[1])+'</p>'+(crit(q[0])?'<span class="pqtag">'+ic(CICON[q[0]]||'info',13)+esc(crit(q[0]))+'</span>':'')+'</li>';}).join('')+'</ol>';}
+  function qs(list){return '<ol class="pqlist">'+list.map(function(q){return '<li><p>'+esc(q[1])+'</p>'+(crit(q[0])?'<span class="pqtag">'+ic(CICON[q[0]]||'info',13)+esc(crit(q[0]))+'</span>':'')+(q[2]?'<details class="pqa"><summary>'+ic('check',15)+'Respuesta sugerida</summary><p>'+esc(q[2])+'</p></details>':'')+'</li>';}).join('')+'</ol>';}
   if(!p){
     return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'"><div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>Aún no se carga el proyecto de '+fn+'</h3></div></div>'+
-     '<h4 class="pqh">'+ic('info',18)+'Preguntas generales sugeridas para el jurado</h4>'+qs(PQ_GEN)+'</section>';
+     '<h4 class="pqh">'+ic('info',18)+'Preguntas generales y qué debe contener la respuesta</h4>'+qs(PQ_GEN)+'</section>';
   }
   return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'">'+
    '<div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>'+esc(p.t)+'</h3><p class="muted small" style="margin:2px 0 0">'+esc(p.sub)+'</p></div></div>'+
@@ -2331,8 +2332,8 @@ function projBox(s){
    '<div class="proj-k">'+p.k.map(function(k){return '<span>'+esc(k)+'</span>';}).join('')+'</div>'+
    '<div class="row proj-a"><a class="btn primary" href="'+esc(projUrl(p.f))+'" target="_blank" rel="noopener">'+ic('ext',18)+'Abrir proyecto (PDF · '+p.pg+' págs.)</a>'+
    (p.o?'<a class="btn" href="'+esc(projUrl(p.o))+'" download>'+ic('download',18)+'Descargar '+esc(p.ol)+'</a>':'')+'</div>'+
-   '<h4 class="pqh">'+ic('book',18)+'6 preguntas sugeridas para '+fn+'</h4>'+qs(p.q)+
-   '<p class="muted small" style="margin:0">Cada pregunta indica el criterio de la rúbrica con el que se relaciona; úsalas como apoyo para «Respuestas al jurado».</p></section>';
+   '<h4 class="pqh">'+ic('book',18)+'6 preguntas y respuestas sugeridas para '+fn+'</h4>'+qs(p.q)+
+   '<p class="muted small" style="margin:0">Cada pregunta indica su criterio de la rúbrica. Toca «Respuesta sugerida» para ver lo que el practicante debería contestar según su proyecto.</p></section>';
 }
 function tmPill(s){return s&&s.tm?' <a class="pill acc" href="'+esc(s.tm.u)+'" target="_blank" rel="noopener">'+ic('present',13)+'En línea · Teams</a>':'';}
 function viewAlumnos(){
