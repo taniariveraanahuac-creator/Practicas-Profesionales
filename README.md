@@ -9,6 +9,7 @@ Coordinación: Mtra. Tania Rivera Lozano.
 - **Programa:** horario de las 10 presentaciones con coffee break y avance de firmas por practicante.
 - **Practicantes (`#alumnos`):** horario para practicantes presenciales con buscador de nombre (su hora de llegada, cuándo conectar y cuándo expone), indicaciones (Airtame o HDMI + adaptador tipo C, entrar 10 min antes sin ruido, conectar durante la retroalimentación anterior, apoyo de Camila y Julia), mensaje de WhatsApp listo y flyer imprimible con QR.
 - **Evaluar:** rúbrica de 7 criterios y 4 niveles con letra grande y colores de alto contraste (el nivel elegido se rellena de color), botones **A− / A+** para ajustar el tamaño de letra, **Guardar avance** para terminar después, firma con folio, **Editar evaluación** después de firmar (con **Cancelar edición** para dejarla como estaba), avance automático al siguiente alumno y cambio de evaluador en un toque.
+- **Proyecto de entrega y preguntas:** en Evaluar, cada practicante muestra su proyecto (abre el PDF de la carpeta `proyectos/`), un resumen con sus cifras clave y 6 preguntas sugeridas para el jurado, cada una ligada a un criterio de la rúbrica.
 - **Evaluador invitado:** el representante de cada empresa evalúa con su nombre y cargo desde su propio QR.
 - **Resultados:** tabla con las calificaciones firmadas y el promedio, exportable a Excel (.csv).
 - **Reportes:** un reporte por practicante en Word (.docx), uno por uno o todos en .zip.
@@ -25,6 +26,7 @@ Coordinación: Mtra. Tania Rivera Lozano.
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La plataforma completa en un solo archivo: programa, evaluación con rúbrica, resultados, reportes, cartas, accesos con QR, seguimiento y coordinación. |
+| `proyectos/` | Proyectos de entrega de cada practicante (PDF para ver en el navegador y, si aplica, el archivo original). |
 | `nube.json` | Dirección de la Hoja de Google donde se guardan las evaluaciones (ver «Guardado en la nube»). |
 | `Code.gs` | Código del servidor para pegar en Apps Script de la Hoja de Google. |
 | `programa.json` | Programa publicado (fechas, horarios, lugar, coffee break y demás ajustes de coordinación) que ven todos los visitantes. |
