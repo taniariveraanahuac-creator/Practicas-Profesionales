@@ -222,6 +222,15 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:60
 .pqlist li{counter-increment:pq;position:relative;padding:12px 14px 12px 52px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
 .pqlist li::before{content:counter(pq);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .pqlist p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.pqbox{border:1px dashed var(--line2);border-radius:12px;background:var(--surface2)}
+.pqbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px}
+.pqbox>summary::-webkit-details-marker{display:none}
+.pqs-i{color:var(--accent-deep);display:grid;place-items:center}
+.pqs-t{display:flex;flex-direction:column;min-width:0;flex:1}.pqs-t b{font-size:16px}.pqs-t span{font-size:13.5px;color:var(--muted)}
+.pqs-c{font-size:13px;font-weight:700;color:var(--accent-deep);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;background:var(--surface)}
+.pqbox[open]>summary{border-bottom:1px solid var(--line)}.pqbox[open] .pqs-c{font-size:0}.pqbox[open] .pqs-c::after{content:"Ocultar";font-size:13px}
+.pqbox>.pqnote,.pqbox>.pqlist,.pqbox>p.muted{margin:12px 14px}
+.pqnote{font-size:14.5px;line-height:1.5;color:var(--muted);font-style:italic}
 .pqa{margin-top:8px}.pqa summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--accent-deep);min-height:32px}.pqa p{margin:6px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:8px;font-size:15px;line-height:1.55}
 .pqtag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .crit-h h3{font-size:20px}
@@ -2317,6 +2326,11 @@ var PQ_GEN=[
  ['c2','¿Qué se necesita para implementarla y cuánto cuesta?','Debe mencionar responsables, recursos, un costo aproximado y en cuánto tiempo se recupera la inversión.'],
  ['c4','¿Qué aprendiste en tus prácticas?','Debe identificar una competencia que desarrolló y una que necesita fortalecer, con un ejemplo concreto.']];
 function projUrl(f){return (ON_WEB?'':BASE_URL)+'proyectos/'+f;}
+function pqWrap(fn,body,gen){
+  return '<details class="pqbox" data-pq="1"'+(S.pqOpen?' open':'')+'><summary><span class="pqs-i">'+ic('book',18)+'</span><span class="pqs-t"><b>Material de apoyo opcional para el jurado</b><span>'+(gen?'Preguntas de referencia y qué podría contener la respuesta':'Preguntas de referencia y respuestas basadas en el proyecto de '+fn)+'</span></span><span class="pqs-c">Ver</span></summary>'+
+   '<p class="pqnote">Solo como referencia, por si le resulta útil. Usted tiene toda la libertad de formular sus propias preguntas según su experiencia y lo que observe en la exposición.</p>'+body+
+   '<p class="muted small" style="margin:0">Cada pregunta indica el criterio de la rúbrica con el que se relaciona.</p></details>';
+}
 function projBox(s){
   if(!s)return '';
   var p=PROY[s.id], fn=esc(s.n.split(' ')[0]);
@@ -2324,7 +2338,7 @@ function projBox(s){
   function qs(list){return '<ol class="pqlist">'+list.map(function(q){return '<li><p>'+esc(q[1])+'</p>'+(crit(q[0])?'<span class="pqtag">'+ic(CICON[q[0]]||'info',13)+esc(crit(q[0]))+'</span>':'')+(q[2]?'<details class="pqa"><summary>'+ic('check',15)+'Respuesta sugerida</summary><p>'+esc(q[2])+'</p></details>':'')+'</li>';}).join('')+'</ol>';}
   if(!p){
     return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'"><div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>Aún no se carga el proyecto de '+fn+'</h3></div></div>'+
-     '<h4 class="pqh">'+ic('info',18)+'Preguntas generales y qué debe contener la respuesta</h4>'+qs(PQ_GEN)+'</section>';
+     pqWrap(fn,qs(PQ_GEN),true)+'</section>';
   }
   return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'">'+
    '<div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>'+esc(p.t)+'</h3><p class="muted small" style="margin:2px 0 0">'+esc(p.sub)+'</p></div></div>'+
@@ -2332,8 +2346,7 @@ function projBox(s){
    '<div class="proj-k">'+p.k.map(function(k){return '<span>'+esc(k)+'</span>';}).join('')+'</div>'+
    '<div class="row proj-a"><a class="btn primary" href="'+esc(projUrl(p.f))+'" target="_blank" rel="noopener">'+ic('ext',18)+'Abrir proyecto (PDF · '+p.pg+' págs.)</a>'+
    (p.o?'<a class="btn" href="'+esc(projUrl(p.o))+'" download>'+ic('download',18)+'Descargar '+esc(p.ol)+'</a>':'')+'</div>'+
-   '<h4 class="pqh">'+ic('book',18)+'6 preguntas y respuestas sugeridas para '+fn+'</h4>'+qs(p.q)+
-   '<p class="muted small" style="margin:0">Cada pregunta indica su criterio de la rúbrica. Toca «Respuesta sugerida» para ver lo que el practicante debería contestar según su proyecto.</p></section>';
+   pqWrap(fn,qs(p.q),false)+'</section>';
 }
 function tmPill(s){return s&&s.tm?' <a class="pill acc" href="'+esc(s.tm.u)+'" target="_blank" rel="noopener">'+ic('present',13)+'En línea · Teams</a>':'';}
 function viewAlumnos(){
@@ -2389,6 +2402,7 @@ app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if
   else if(a==='al-print'){var fl=document.getElementById('flyer');if(fl)printBox(fl.outerHTML,'p-fl');}
 });
 try{S.alMe=localStorage.getItem('pp-alumno')||'';}catch(e){}
+document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pqbox'))S.pqOpen=t.open;},true);
 
 function render(){
   if((S.tab==='coord'||S.tab==='seguimiento')&&!isCoord())S.tab='programa';
