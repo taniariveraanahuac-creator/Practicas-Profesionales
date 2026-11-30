@@ -209,6 +209,20 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:60
 .crit{display:flex;flex-direction:column;gap:14px}
 .crit-h{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .crit-h .badge{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line2);color:var(--ink);flex:none}
+.proj{display:flex;flex-direction:column;gap:14px;border-left:5px solid var(--accent)}
+.proj-h{display:flex;gap:14px;align-items:flex-start}
+.proj-h .badge{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);flex:none}
+.proj-h h3{margin:2px 0 0;font-size:20px;line-height:1.25}
+.proj-r{margin:0;font-size:16px;line-height:1.55}
+.proj-k{display:flex;flex-wrap:wrap;gap:8px}
+.proj-k span{background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.proj-a{gap:10px;flex-wrap:wrap}
+.pqh{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:18px;color:var(--accent-deep)}
+.pqlist{margin:0;padding:0;list-style:none;counter-reset:pq;display:flex;flex-direction:column;gap:10px}
+.pqlist li{counter-increment:pq;position:relative;padding:12px 14px 12px 52px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.pqlist li::before{content:counter(pq);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.pqlist p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.pqtag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .crit-h h3{font-size:20px}
 .crit-h .pts{margin-left:auto;text-align:right;white-space:nowrap;font-size:14px;color:var(--muted)}
 .crit-h .pts b{font-family:var(--f-display);font-size:21px!important}
@@ -1052,14 +1066,14 @@ var EVALS=[
 ];
 /* d: fecha, h: hora de inicio vigente, h0: hora del programa original */
 var ST=[
- {id:'adriana',n:'Adriana Aldana Día',e:'Instituto Municipal de Desarrollo Administrativo e Innovación',d:'2026-11-30',h:'08:00',h0:'08:00'},
+ {id:'adriana',n:'Adriana Aldana Díaz',e:'Instituto Municipal de Desarrollo Administrativo e Innovación',d:'2026-11-30',h:'08:00',h0:'08:00'},
  {id:'zeltzin',n:'Zeltzin García Bolaños',e:'Caribe Bienes Raíces, S.A. de C.V.',d:'2026-11-30',h:'08:40',h0:'08:40'},
  {id:'luciana',n:'Luciana Natalia Gonzáles Hevia y Vaca',e:'Lox Intercaribe, S.A. de C.V.',d:'2026-11-30',h:'09:00',h0:'09:00'},
  {id:'camila',n:'Camila Juliethe Ojeda Rodríguez',e:'Diana Arozqueta Noyola',rep:'Diana Arozqueta Noyola',d:'2026-11-30',h:'09:20',h0:'09:20'},
  {id:'allison',n:'Allison Olán Chiapas',e:'Heaton k.s.',d:'2026-11-30',h:'09:40',h0:'09:40'},
  {id:'bruno',n:'Bruno Salcedo Montes',e:'Back Ultra, S.A. de C.V.',d:'2026-11-30',h:'08:20',h0:'10:20'},
- {id:'karime',n:'Karime Solís De la Torre',e:'Empresa por confirmar',d:'2026-11-30',h:'10:40',h0:'10:40'},
- {id:'jean',n:'Jean Maximiliano Yáñez Olmos',e:'Empresa por confirmar',d:'2026-11-30',h:'11:00',h0:'11:00'},
+ {id:'karime',n:'Karime Solís De la Torre',e:'America Car Rental',d:'2026-11-30',h:'10:40',h0:'10:40'},
+ {id:'jean',n:'Jean Maximiliano Yáñez Olmos',e:'Taller Pro Arquitectos',d:'2026-11-30',h:'11:00',h0:'11:00'},
  {id:'christopher',n:'Christopher Álvarez Beaulieu',e:'WHAT TO DO IN, S.A. DE C.V.',tm:{u:'https://teams.microsoft.com/meet/2906856762321032?p=Owuf8JeuLrhnovzu98',id:'290 685 676 232 103 2',pc:'Ua7kD3SH'},d:'2026-11-30',h:'11:20',h0:'11:20'},
  {id:'fernanda',n:'Fernanda Blas Lima',e:'Plaza Nader, A.C.',d:'2026-11-30',h:'12:00',h0:'08:20'}
 ];
@@ -1357,7 +1371,7 @@ function viewEvaluar(){
    '<div class="evgrid"><aside class="card stlist" aria-label="Practicantes">'+list+'</aside><div class="stack" style="min-width:0">'+
    '<div class="stsel">'+sel+'</div>'+evnav+
    '<div class="sticky-score"><div style="min-width:0"><h2>'+esc(s.n)+'</h2><span class="muted small">'+esc(s.e)+' · '+sdate(s.d)+' · '+s.h+' h</span></div><div class="big num">'+fmt(tot)+'<small> / 100</small><span class="band">'+(ok?band(tot):'En curso')+'</span></div></div>'+
-   tmBox(s)+gcard+crit+
+   tmBox(s)+projBox(s)+gcard+crit+
    '<section class="card stack"><label class="f" for="note">Comentarios para el practicante (opcional)</label><textarea id="note" data-note="1"'+' placeholder="Fortalezas, áreas de oportunidad, recomendaciones">'+esc(ev.note||'')+'</textarea>'+sign+
    '<div class="row" style="justify-content:flex-end"><button class="btn" data-act="pick" data-sid="'+nxt.id+'">Siguiente: '+esc(nxt.n.split(' ')[0])+ic('arrow',18)+'</button></div></section>'+
    '</div></div>'+mbar+'</div>';
@@ -2210,6 +2224,116 @@ function tmBox(s,big){if(!s||!s.tm)return '';var t=s.tm;
   return '<div class="tmbox'+(big?' big':'')+'"><div class="tm-h">'+ic('present',20)+'<b>'+esc(s.n.split(' ')[0])+' presenta en línea por Microsoft Teams</b></div>'+
   '<a class="btn primary" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+ic('ext',18)+'Unirse a la reunión</a>'+
   '<p class="small">Id. de reunión: <b class="num">'+esc(t.id)+'</b> · Código de acceso: <b>'+esc(t.pc)+'</b></p></div>';}
+/* ---------- Proyecto de entrega y preguntas sugeridas por practicante ---------- */
+/* f: archivo para ver en el navegador · o: archivo original · c: criterio de la rúbrica al que apunta la pregunta */
+var PROY={
+ adriana:{t:'Control y seguimiento de manuales administrativos del IMDAI',sub:'Diagnóstico y propuesta de captura con avisos automáticos',f:'adriana.pdf',pg:26,
+  r:'Analiza los registros de seguimiento de Manuales de Organización y de Procedimientos de la Dirección de Desarrollo Administrativo e Innovación y diseña un control con folio único, historial de revisiones y avisos al guardar (demostración con datos ficticios).',
+  k:['86 y 88 registros sin conciliar','62 de 86 estatus MO vacíos (72.1 %)','EFI 2.15 · EFE 2.50','Opción A: mejora de procesos'],
+  q:[
+   ['c3','Tu diagnóstico muestra 62 de 86 estatus de Manuales de Organización vacíos (72.1 %). ¿Cómo distingues un campo vacío por falta de captura de un manual que realmente no tiene avance?'],
+   ['c3','STATUS DAI tiene 86 filas y Estatus herramientas DAI tiene 88, con categorías distintas. ¿Qué criterio propones para conciliarlos y quién en el IMDAI debería validarlo antes de migrar la información?'],
+   ['c3','El prototipo guarda los movimientos en el navegador y usa datos ficticios. ¿Qué haría falta (cuentas por rol, permisos, respaldo, canal de avisos) para usarlo de verdad en la Dirección y en cuánto tiempo?'],
+   ['c2','Las matrices EFI (2.15) y EFE (2.50) son ponderaciones tuyas. ¿Cómo justificas los pesos y qué decisión concreta te ayudaron a tomar?'],
+   ['c1','Al ser un organismo público descentralizado, ¿qué diferencias encontraste frente a una empresa privada al proponer una mejora (autorizaciones, normatividad, tiempos)?'],
+   ['c4','Trabajaste con una sola entrevista escrita y archivos. ¿Qué te habría gustado observar directamente y qué aprendiste sobre separar el dato de la interpretación?']]},
+ zeltzin:{t:'Propuesta de mejora del proceso de Atención a Clientes',sub:'Corporativo Milenium · desarrollos inmobiliarios sustentables',f:'zeltzin.pdf',pg:17,
+  r:'Ordena la atención de leads y clientes activos con el CRM GoHighLevel, la digitalización de expedientes, un manual de procedimientos y una matriz de autorizaciones para no depender del Director General en casos rutinarios.',
+  k:['Respuesta: 48–72 h → 3–24 h','411 expedientes digitalizados','CRM al 78 %','EFI 2.23 · EFE 2.94'],
+  q:[
+   ['c3','Reportas que el tiempo de respuesta bajó de 48–72 h a 3–24 h (−77.5 %) y en otra tabla −72.5 %. ¿Cómo lo mediste, con cuántos casos y durante cuánto tiempo, y cuál es la cifra que la empresa debe tomar como oficial?'],
+   ['c2','¿Qué casos quedan dentro de la matriz de respuestas preautorizadas y cuáles siguen escalando al Director General? Danos un ejemplo de cada uno.'],
+   ['c3','El CRM va al 78 %. ¿Qué falta para completarlo y cómo vas a asegurar que el equipo registre el 100 % de los contactos y no regrese a Excel y WhatsApp?'],
+   ['c3','También sugieres contratar personal dedicado solo a atención a clientes. ¿Cuánto costaría y cómo se justifica si el CRM ya liberó tiempo al equipo actual?'],
+   ['c2','Digitalizaste 411 expedientes con contratos de clientes en financiamiento. ¿Qué medidas tomaron para proteger esos datos personales en la nube (accesos, respaldos, aviso de privacidad)?'],
+   ['c4','Mencionas que es una empresa familiar y que hay que separar intereses y sentimientos. ¿Cómo influyó eso en tu papel y qué aprendizaje te llevas para tu vida profesional?']]},
+ luciana:{t:'Plataforma digital para la planificación y el control logístico en fechas de alta demanda',sub:'LOX Intercaribe · AiON Drone Shows',f:'luciana.pdf',pg:26,
+  r:'A partir del 15 de septiembre (siete shows simultáneos y más de 500 drones de aliados externos), diagnostica fallas de coordinación, inventario, aduanas y kits, y propone el piloto web AiON Logistics Control como plan maestro de logística y operaciones.',
+  k:['7 shows en un día','+500 drones externos','3 drones enviados por error','Piloto web · reingeniería'],
+  q:[
+   ['c3','De las incidencias del 15 de septiembre, ¿cuál fue la más costosa o riesgosa y cómo la habría evitado concretamente AiON Logistics Control?'],
+   ['c3','Tres drones se enviaron por error a Monterrey y un show salió sin Starlink. ¿Qué control de la plataforma impide que se repita y quién es responsable de verificarlo?'],
+   ['c2','Con más de 500 drones de aliados, ¿cómo propones registrar la propiedad, el estado y el retorno de los equipos externos para no mezclarlos con la flota propia?'],
+   ['c3','La propuesta no presenta presupuesto. ¿Cuánto costaría desarrollar y mantener la plataforma y cómo convencerías a la dirección de que vale la inversión?'],
+   ['c2','La empresa ya usa Asana. ¿Por qué una plataforma nueva y no ampliar lo que ya tienen? ¿Cómo se integrarían ambas?'],
+   ['c4','Concluyes que una plataforma no resuelve la coordinación por sí sola. ¿Qué cambios de proceso y capacitación son indispensables y qué aprendiste al vivir el show en campo?']]},
+ camila:{t:'Reestructuración de identidad empresarial, estandarización operativa y estrategia de branding',sub:'Cancelería Alemana Cancún · distribuidor Kömmerling',f:'camila.pdf',pg:17,
+  r:'Dota a la empresa de filosofía propia, organigrama, perfiles de puesto y 5 guías operativas, y rescata su marca frente al proveedor: de 5 nombres comerciales a 1, metodología de publicación y automatización con CRM, WhatsApp Business y chat con IA.',
+  k:['6 colaboradores + 4 áreas externas','5 nombres → 1 marca','+2,713.7 % visualizaciones','Primer contacto −95 %'],
+  q:[
+   ['c3','El crecimiento de 2,713.7 % en visualizaciones parte de una base pequeña (205 seguidores). ¿Cuántos prospectos o ventas reales se generaron y qué indicador refleja mejor el impacto comercial?'],
+   ['c3','Afirmas que con una conversión del 13.3 % la propuesta se paga sola. ¿Cuánto cuesta implementar el CRM, WhatsApp Business y los gemelos de chat con IA, y de dónde sale ese 13.3 %?'],
+   ['c1','¿Cómo lograste que la dirección aceptara dejar de comunicar todo como Kömmerling sin afectar la relación con el proveedor?'],
+   ['c2','Usaste PESTEL, Porter con benchmarking y una DNC. ¿Cuál de las tres herramientas cambió más tu propuesta y por qué?'],
+   ['c3','Diseñaste organigrama, perfiles y 5 guías que aún están en validación. ¿Cómo se medirá que realmente se usan y que reducen 30 a 40 % la dependencia de los directores?'],
+   ['c4','Empezaste en atención a clientes y llegaste a recursos humanos y branding. ¿Qué competencia profesional desarrollaste más y cuál te falta fortalecer?']]},
+ bruno:{t:'Optimización y control de probadores en piso de venta',sub:'Ultrafemme (Grupo Ultra) · Departamento de Compras',f:'bruno.pdf',pg:18,
+  r:'Propone cerrar la "brecha del 50 %" de trazabilidad de los probadores en el piso de venta con RFID, anaqueles con sensores de peso, flujos en Power Automate e IA para reponer con datos, con un piloto de 10 semanas en Luxury Avenue La Isla.',
+  k:['Trazabilidad 50 % → 100 %','Desabasto: 5 a 12 días','4–6 h semanales de conteo','Piloto de 10 semanas'],
+  q:[
+   ['c3','¿Cómo se calculó la trazabilidad "del 50 %"? ¿Qué dato real (unidades, días, montos) respalda la brecha en el piso de venta?'],
+   ['c3','La propuesta incluye RFID, sensores de peso, Power Automate, visión computacional y agentes de IA, pero no presenta costos. ¿Cuánto costaría el piloto en Luxury Avenue La Isla y cómo se recupera la inversión?'],
+   ['c2','Los probadores representan entre 3 % y 6 % del presupuesto de compras. ¿Justifica ese monto una solución de este nivel? ¿Hay una versión más sencilla para empezar, como una app de escaneo o un formato de altas y bajas?'],
+   ['c2','Los asesores de belleza priorizan al cliente y ven el conteo como tedioso. ¿Cómo asegurarías su colaboración, sobre todo en el resguardo de envases vacíos?'],
+   ['c1','¿Cómo se integraría el sistema con el ERP de Grupo Ultra y quién en la estructura de cinco niveles tendría que aprobarlo?'],
+   ['c4','Como becario de Compras, ¿qué parte del proyecto ejecutaste tú directamente y qué aprendiste al presentar una propuesta a un Brand Manager?']]},
+ karime:{t:'Equipo de soporte administrativo para el Call Center de Ventas',sub:'America Car Rental · Gerencia nacional de Reservaciones',f:'karime.pdf',pg:15,
+  r:'Propone contratar dos auxiliares administrativos (7:00–15:00 y 15:00–23:00) que absorban confirmaciones de llegada, modificaciones y ligas de pago, para que los asesores se concentren en vender; incluye flujo, protocolo de transferencia y cuadro de mando.',
+  k:['2 plazas · 2 turnos','Entrevista: 14 nov 2026','EFI 2.65 · EFE 2.65','Piloto de 8 semanas'],
+  q:[
+   ['c3','La propuesta se apoya en la entrevista con el gerente nacional. ¿Qué dato medido (tiempo por tarea, confirmaciones o modificaciones por día) confirma que los asesores pierden tiempo de venta?'],
+   ['c3','¿Cuánto cuesta al mes cada auxiliar (salario, prestaciones y cargas) y de dónde sale que con cinco o seis servicios adicionales se recupera la inversión?'],
+   ['c2','¿Por qué dos plazas nuevas y no una, o automatizar confirmaciones y ligas de pago con la plataforma de reservaciones?'],
+   ['c3','¿Cómo funciona la transferencia de un caso de ventas al auxiliar y el traspaso de turno a las 15:00 para que no se pierda ninguna reservación?'],
+   ['c2','¿Qué indicador revisaría primero la gerencia al terminar el piloto para decidir si mantiene, ajusta o detiene la propuesta?'],
+   ['c4','Concluyes que una propuesta debe justificarse en costo y tiempo. ¿Qué harías diferente si empezaras el proyecto otra vez?']]},
+ jean:{t:'Optimización de la cadena de suministro y control en el uso de los materiales',sub:'Taller Pro Arquitectos · presentación de 17 diapositivas',f:'jean.pdf',o:'jean.pptx',ol:'PowerPoint original',pg:17,
+  r:'Diseña un sistema que controla los materiales desde la requisición hasta su uso en obra: matriz ponderada de proveedores, RACI, triple verificación, Kardex digital y KPI; estima un ahorro de 5.4 % en el proyecto Aqua y lo plantea como consultoría.',
+  k:['Ahorro Aqua: $16,790 (5.4 %)','Inversión año 1: $87,000','Recuperación: 18 meses','EFI 2.10 · EFE 2.50'],
+  q:[
+   ['c3','El ahorro de $16,790 (5.4 %) en el proyecto Aqua, ¿ya ocurrió con la herramienta o es una proyección? ¿De dónde salen los precios "con herramienta"?'],
+   ['c3','Si el ahorro de un semestre en Aqua es de $16,790, ¿cómo llegas a un ahorro de $6,000 mensuales para recuperar los $87,000 del primer año en 18 meses?'],
+   ['c3','Varias tablas dicen "cifras ilustrativas". ¿Qué datos reales de Taller Pro usaste y qué falta medir para validar la propuesta?'],
+   ['c2','En tu matriz de proveedores el más barato no fue el elegido. ¿Cómo le explicarías a la dirección que conviene pagar más por el proveedor B?'],
+   ['c3','¿Quién lleva el Kardex en obra, el residente o el almacén, y cómo evitas que el registro de entradas y salidas se abandone en el día a día?'],
+   ['c4','Planteas vender el método como consultoría a otras empresas. ¿Qué viviste en Taller Pro que te hace pensar que funcionaría y quién sería tu primer cliente?']]},
+ christopher:{t:'Optimización del embudo de conversión digital y fidelización de clientes con IA y automatización',sub:'What To Do In Cancun · agencia de viajes en línea',f:'christopher.pdf',o:'christopher.docx',ol:'Word original',pg:33,
+  r:'Diagnostica por qué, con 4.9/5 y unos 30,000 viajeros al año, buena parte de las ventas pasa por plataformas que cobran 20 a 30 % de comisión, y propone 4 líneas: español y buscadores, agente de IA en WhatsApp, postventa automatizada y analítica.',
+  k:['Piloto 3 meses: $43,202','Año 1: $89,138','Equilibrio: 241 viajeros (0.80 %)','Meta: +5 pp reservas directas'],
+  q:[
+   ['c3','El punto de equilibrio de 241 viajeros depende de tres supuestos: USD 80 por persona, 25 % de comisión evitada y que esos viajeros habrían reservado en una plataforma. ¿Cuál es el más débil y cómo lo validarías?'],
+   ['c3','Las líneas base internas (visitas, reservas por canal, tiempo de respuesta en WhatsApp) siguen "por medir". ¿Ya recibiste los datos del Anexo C? Sin ellos, ¿cómo se sabrá si se cumplió la meta de +5 puntos?'],
+   ['c2','Un agente de IA que cotiza y reserva las 24 horas puede equivocarse en precios o disponibilidad. ¿Qué reglas de traspaso a una persona y qué controles propones para cuidar la calificación de 4.9?'],
+   ['c2','¿Por qué empezar por el español y los buscadores si el turista de Estados Unidos y Canadá suma más de 47 % de las llegadas?'],
+   ['c1','¿Conviene dejar las plataformas como GetYourGuide o negociar mejores condiciones? ¿Qué mezcla de canales recomiendas a la dirección?'],
+   ['c4','Corregiste una afirmación tuya: creías que el sitio no tenía versión en español. ¿Qué te enseñó ese error sobre cómo diagnosticar una empresa?']]}
+};
+var PQ_GEN=[
+ ['c1','¿Cuál era el problema principal del área donde trabajaste y cómo lo detectaste?'],
+ ['c2','¿Qué herramienta o materia de la licenciatura te fue más útil y en qué situación concreta la aplicaste?'],
+ ['c3','¿Qué resultado medible dejaste en la empresa? ¿Cómo lo mediste?'],
+ ['c3','¿Cuánto costaría implementar tu propuesta y cómo se recupera la inversión?'],
+ ['c2','Si la empresa solo pudiera aplicar una parte de tu propuesta, ¿cuál elegirías y por qué?'],
+ ['c4','¿Qué competencia profesional desarrollaste más y cuál te falta fortalecer?']];
+function projUrl(f){return (ON_WEB?'':BASE_URL)+'proyectos/'+f;}
+function projBox(s){
+  if(!s)return '';
+  var p=PROY[s.id], fn=esc(s.n.split(' ')[0]);
+  function crit(id){var c=CRIT.filter(function(x){return x.id===id;})[0];return c?c.t:'';}
+  function qs(list){return '<ol class="pqlist">'+list.map(function(q){return '<li><p>'+esc(q[1])+'</p>'+(crit(q[0])?'<span class="pqtag">'+ic(CICON[q[0]]||'info',13)+esc(crit(q[0]))+'</span>':'')+'</li>';}).join('')+'</ol>';}
+  if(!p){
+    return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'"><div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>Aún no se carga el proyecto de '+fn+'</h3></div></div>'+
+     '<h4 class="pqh">'+ic('info',18)+'Preguntas generales sugeridas para el jurado</h4>'+qs(PQ_GEN)+'</section>';
+  }
+  return '<section class="card proj" aria-label="Proyecto de entrega de '+esc(s.n)+'">'+
+   '<div class="proj-h"><span class="badge">'+ic('file',20)+'</span><div style="min-width:0"><span class="eyebrow-s">Proyecto de entrega</span><h3>'+esc(p.t)+'</h3><p class="muted small" style="margin:2px 0 0">'+esc(p.sub)+'</p></div></div>'+
+   '<p class="proj-r">'+esc(p.r)+'</p>'+
+   '<div class="proj-k">'+p.k.map(function(k){return '<span>'+esc(k)+'</span>';}).join('')+'</div>'+
+   '<div class="row proj-a"><a class="btn primary" href="'+esc(projUrl(p.f))+'" target="_blank" rel="noopener">'+ic('ext',18)+'Abrir proyecto (PDF · '+p.pg+' págs.)</a>'+
+   (p.o?'<a class="btn" href="'+esc(projUrl(p.o))+'" download>'+ic('download',18)+'Descargar '+esc(p.ol)+'</a>':'')+'</div>'+
+   '<h4 class="pqh">'+ic('book',18)+'6 preguntas sugeridas para '+fn+'</h4>'+qs(p.q)+
+   '<p class="muted small" style="margin:0">Cada pregunta indica el criterio de la rúbrica con el que se relaciona; úsalas como apoyo para «Respuestas al jurado».</p></section>';
+}
 function tmPill(s){return s&&s.tm?' <a class="pill acc" href="'+esc(s.tm.u)+'" target="_blank" rel="noopener">'+ic('present',13)+'En línea · Teams</a>':'';}
 function viewAlumnos(){
   var me=stById(S.alMe||'');
