@@ -922,7 +922,7 @@ label.f{font-size:15.5px;color:var(--ink)}
 .rm-btns{display:flex;flex-wrap:wrap;gap:6px}
 .rm-prev{margin-top:14px}.rm-prev summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:900px){.rm-row{grid-template-columns:minmax(0,1fr)}}
-.pdf-stage{position:fixed;left:-12000px;top:0;width:1056px;z-index:-1}
+.pdf-stage{position:fixed;left:-12000px;top:0;width:1056px;z-index:-1} .pdf-stage.pdf-rep{width:816px} .pdf-rep .paper{width:816px;border:0;border-radius:0;box-shadow:none;background:#fff;color:#1d1d1f;padding:56px 64px} .pdf-rep .paper .rtwrap{overflow:visible} .pdf-rep .paper table.rtab{min-width:0;width:100%}
 .pdf-stage .recon{width:1056px!important;height:816px!important;aspect-ratio:auto!important;box-shadow:none!important;border-radius:0!important}
 .pdf-stage .recon:not(.rv){padding:26px!important}
 .rm-key{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:14px;padding:12px;border:1px dashed var(--line2);border-radius:10px}
@@ -1099,7 +1099,9 @@ try{if(location.hash==='#coordinacion'){localStorage.setItem('pp-coord','1');}}c
 function evLink(e,sid){return BASE_URL+'#eval-'+e.k+(sid?'-'+sid:'');}
 var LS='pp-eval-v1';
 var CORE=EVALS.filter(function(e){return !e.guest;}).length,NEV=CORE+1;
-function isAbs(k){return !!(typeof S!=='undefined'&&S.sched&&S.sched.abs&&S.sched.abs[k]);}
+function signedAny(k){try{var d=byWho()[k];return !!(d&&d.evals&&Object.keys(d.evals).some(function(sid){return d.evals[sid]&&d.evals[sid].signedAt;}));}catch(e){return false;}}
+function isAbs(k){return !!(typeof S!=='undefined'&&S.sched&&S.sched.abs&&S.sched.abs[k])&&!signedAny(k);}
+function coreN(){return EVALS.filter(function(e){return !e.guest&&!isAbs(e.k);}).length;}
 function absList(){return EVALS.filter(function(e){return !e.guest&&isAbs(e.k);});}
 function isGuest(k){var e=evByK(k);return !!(e&&e.guest);}
 function fullName(x){return x.e.guest?((x.ev.gn||'').trim()||x.e.n):x.e.n;}
@@ -1181,7 +1183,7 @@ function applySched(){
   ST.length=0;list.forEach(function(x){ST.push(x);});
   EV_BASE.forEach(function(b,i){var o=evx[b.k]||{},e=EVALS[i];e.n=o.n||b.n;e.cargo=o.cargo||b.cargo;e.area=o.area||b.area;e.s=o.n?(b.guest?b.s:o.n.split(' ')[0]):b.s;});
   CR_BASE.forEach(function(b,i){var o=crx[b.id]||{},c=CRIT[i];c.t=o.t||b.t;c.w=(o.w!=null&&o.w!=='')?+o.w:b.w;c.d=b.d.map(function(t,j){return (o.d&&o.d[j])||t;});});
-  CORE=EVALS.filter(function(e){return !e.guest&&!(sc.abs&&sc.abs[e.k]);}).length;NEV=CORE+1;
+  CORE=coreN();NEV=CORE+1;
   if(typeof S!=='undefined'&&ST.length){['sid','lsid','rsid'].forEach(function(k){if(!stById(S[k]))S[k]=ST[0].id;});}
 }
 function persistLocal(){localStorage.setItem(LS,JSON.stringify({local:S.local,who:S.localWho,sched:S.sched}));}
@@ -1680,13 +1682,88 @@ app.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if
   else if(a==='gorec'){S.ltab='rec';S.tab='cartas';try{history.replaceState(null,'','#cartas');}catch(x){}render();window.scrollTo(0,0);}
 });
 
+/* ---------- Resultados por correo a cada practicante (solo coordinación) ---------- */
+try{S.stMail=JSON.parse(localStorage.getItem('pp-stmail')||'{}')||{};S.stSent=JSON.parse(localStorage.getItem('pp-stsent')||'{}')||{};}catch(e){S.stMail={};S.stSent={};}
+function stMailOf(s){return S.stMail[s.id]||'';}
+function okMail(m){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m);}
+function stFile(s){return 'Reporte de resultados - '+s.n.replace(/[\\/:*?"<>|]/g,'')+'.pdf';}
+function stSubject(s){return 'Resultados de tu evaluación de Prácticas Profesionales · '+s.n;}
+function stBody(s){var a=avgFor(s.id),nc=signedFor(s.id).filter(function(x){return !x.e.guest;}).length,fin=CORE>0&&nc>=CORE;
+  return 'Hola, '+s.n.split(' ')[0]+':\n\nTe comparto adjunto tu reporte de resultados de la evaluación final de Prácticas Profesionales, que presentaste el '+dayLabel(s.d)+' sobre tu práctica en '+s.e+'.\n\n'+
+  (a==null?'':'Calificación final: '+fmt(a)+' / 100 ('+band(a)+')'+(fin?'':', reporte parcial')+'.\n\n')+
+  'En el reporte encontrarás los puntos por criterio, el nivel que te asignó cada evaluador, sus comentarios y las firmas del jurado.\n\n'+
+  'Si tienes alguna duda sobre tus resultados, con gusto la revisamos. ¡Felicidades por tu esfuerzo!\n\n'+
+  'Atentamente,\n\nMtra. Tania Rivera Lozano\nCoordinadora de la Licenciatura en Administración y Dirección de Empresas\nEscuela Internacional de Negocios · Universidad Anáhuac Cancún\ncoordadmin.uac@anahuac.mx · Ext. 154';}
+async function repPdf(s){
+  await pdfReady();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  var st=document.createElement('div');st.className='pdf-stage pdf-rep';document.body.appendChild(st);
+  var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'in',format:'letter',compress:true});
+  try{
+    st.innerHTML='<article class="paper rep">'+reportDoc(s).paras.map(paraHTML).join('')+'</article>';
+    var el=st.firstChild;await new Promise(function(r){setTimeout(r,40);});
+    var PH=1056,cap=PH-56,cuts=[0];
+    var kids=el.children;Array.prototype.forEach.call(kids,function(c,ix){var t=c.offsetTop,b=t+c.offsetHeight,last=cuts[cuts.length-1],pv=kids[ix-1];if(b-last>cap&&t>last){if(pv&&pv.offsetHeight<60&&pv.offsetTop>last)t=pv.offsetTop;cuts.push(t);cap=PH-112;}});
+    cuts.push(el.offsetHeight);
+    var cv=await window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,width:816,windowWidth:1400}),k=cv.width/816;
+    for(var i=0;i<cuts.length-1;i++){
+      var sy=Math.round(cuts[i]*k),sh=Math.round((cuts[i+1]-cuts[i])*k),pc=document.createElement('canvas');
+      pc.width=cv.width;pc.height=sh;var g=pc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pc.width,sh);g.drawImage(cv,0,sy,cv.width,sh,0,0,cv.width,sh);
+      if(i)doc.addPage('letter','portrait');
+      doc.addImage(pc.toDataURL('image/jpeg',0.92),'JPEG',0,i?0.55:0,8.5,sh/k/96);
+      doc.setFontSize(8);doc.setTextColor(120);doc.text('Página '+(i+1)+' de '+(cuts.length-1),8.5/2,10.75,{align:'center'});
+    }
+  }finally{st.remove();}
+  return doc;
+}
+function viewStuMail(){
+  var cur=stById(S.smSel)||ST[0];S.smSel=cur.id;
+  var rows=ST.map(function(s){var n=signedFor(s.id).length,a=avgFor(s.id),m=stMailOf(s),ok=okMail(m)&&n>0;
+    return '<div class="rm-row'+(s.id===cur.id?' on':'')+'"><div class="rm-who"><b>'+esc(s.n)+'</b><span>'+esc(s.e)+' · '+(n?n+' firmas · '+fmt(a)+' / 100':'sin evaluaciones firmadas')+'</span></div>'+
+      '<input type="email" data-stmail="'+esc(s.id)+'" value="'+esc(m)+'" placeholder="correo del practicante" aria-label="Correo de '+esc(s.n)+'">'+
+      '<div class="rm-btns">'+(S.stSent[s.id]?'<span class="pill ok">'+ic('check',13)+'Enviado</span>':'')+
+      '<button class="btn primary sm" data-act="sm-send" data-sid="'+esc(s.id)+'"'+(ok?'':' disabled')+'>'+ic('mail',16)+'Enviar con PDF</button>'+
+      '<button class="btn sm" data-act="sm-pdf" data-sid="'+esc(s.id)+'"'+(n?'':' disabled')+'>'+ic('download',16)+'PDF</button>'+
+      '<button class="btn sm" data-act="sm-prev" data-sid="'+esc(s.id)+'">'+ic('copy',16)+'Mensaje</button></div></div>';}).join('');
+  var direct=!!(CLOUD.url&&S.mailKey);
+  return '<section class="card"><div class="sec-h"><span class="badge">'+ic('mail',20)+'</span><div><h2>Resultados a cada practicante</h2><p class="muted small" style="margin:2px 0 0">Cada practicante recibe un correo individual con su <b>reporte de resultados en PDF</b> (el mismo de la pestaña Reportes). '+
+    (direct?'Con la clave de envío guardada, <b>Enviar con PDF</b> manda el correo directo desde la plataforma.':'<b>Enviar con PDF</b> abre tu correo con el mensaje listo y descarga el PDF para adjuntarlo. Para que se envíe solo, escribe abajo la clave de envío.')+'</p></div></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn" data-act="sm-all">'+ic('zip',18)+'Descargar todos los PDF (.zip)</button></div>'+
+    '<div class="rm-list">'+rows+'</div>'+
+    '<details class="rm-prev" open><summary>Mensaje para '+esc(cur.n)+'</summary><p class="small muted" style="margin:10px 0 4px"><b>Para:</b> '+esc(stMailOf(cur)||'(falta el correo)')+' · <b>Asunto:</b> '+esc(stSubject(cur))+'</p><pre class="al-msg">'+esc(stBody(cur))+'</pre><button class="btn sm" data-act="sm-copy" data-sid="'+esc(cur.id)+'">'+ic('copy',16)+'Copiar mensaje</button></details>'+
+    '<details class="rm-prev"><summary>Clave de envío (opcional)</summary><div class="rm-key"><label class="f" for="smKey">Clave</label><input id="smKey" type="password" data-rmkey="1" value="'+esc(S.mailKey||'')+'" autocomplete="off" placeholder="la clave MAIL_KEY de Apps Script"><span class="small muted">Se guarda solo en este navegador.</span></div></details></section>';
+}
+app.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.stmail)return;S.stMail[t.dataset.stmail]=t.value.trim();try{localStorage.setItem('pp-stmail',JSON.stringify(S.stMail));}catch(x){}render();});
+function stMarkSent(s){S.stSent[s.id]=new Date().toISOString();try{localStorage.setItem('pp-stsent',JSON.stringify(S.stSent));}catch(x){}}
+app.addEventListener('click',async function(e){var b=e.target.closest('[data-act^="sm-"]');if(!b||b.disabled||!isCoord())return;var a=b.dataset.act,s=stById(b.dataset.sid);
+  if(a==='sm-prev'){S.smSel=s.id;render();return;}
+  if(a==='sm-copy'){var txt='Para: '+stMailOf(s)+'\nAsunto: '+stSubject(s)+'\n\n'+stBody(s);(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Mensaje copiado');},function(){toast('No se pudo copiar');});return;}
+  var lbl=b.innerHTML;b.disabled=true;b.textContent='Generando PDF…';
+  try{
+    if(a==='sm-all'){var L=ST.filter(function(x){return signedFor(x.id).length;});if(!L.length){toast('Aún no hay evaluaciones firmadas.');return;}
+      var zip=new window.JSZip();for(var i=0;i<L.length;i++){b.textContent='PDF '+(i+1)+' de '+L.length+'…';zip.file(stFile(L[i]),(await repPdf(L[i])).output('blob'));}
+      saveFile('Reportes de resultados (PDF).zip',await zip.generateAsync({type:'blob',mimeType:'application/zip'}));toast('Se descargaron '+L.length+' reportes en PDF');return;}
+    var d=await repPdf(s);
+    if(a==='sm-pdf'){d.save(stFile(s));toast('Reporte descargado');return;}
+    if(a==='sm-send'){
+      if(CLOUD.url&&S.mailKey){b.textContent='Enviando…';
+        var res=await fetch(CLOUD.url,{method:'POST',body:JSON.stringify({action:'mail',key:S.mailKey,to:stMailOf(s),name:s.n,subject:stSubject(s),body:stBody(s),filename:stFile(s),pdf:d.output('datauristring').split(',')[1]})});
+        var j=await res.json();if(!j||!j.ok)throw new Error((j&&j.error)||'No se pudo enviar');stMarkSent(s);toast('Correo enviado a '+s.n);return;}
+      var f=new File([d.output('blob')],stFile(s),{type:'application/pdf'}),done=false;
+      if(canShareFiles()){try{await navigator.share({files:[f],title:stSubject(s),text:'Para: '+stMailOf(s)+'\n\n'+stBody(s)});done=true;}catch(x){if(x&&x.name==='AbortError')return;}}
+      if(!done){d.save(stFile(s));location.href='mailto:'+encodeURIComponent(stMailOf(s)).replace(/%40/g,'@')+'?subject='+encodeURIComponent(stSubject(s))+'&body='+encodeURIComponent(stBody(s));toast('Se descargó su PDF: adjúntalo al correo que se abrió.');}
+      stMarkSent(s);}
+  }catch(x){toast('No se pudo: '+(x.message||x));}
+  finally{b.disabled=false;b.innerHTML=lbl;render();}
+});
+
 function viewCartas(){
   var dis=S.dwn?'':' disabled';
   if(S.ltab==='recv')S.ltab='rec';
-  if(S.ltab==='rec'&&!isCoord())S.ltab='emp';
+  if((S.ltab==='rec'||S.ltab==='stu')&&!isCoord())S.ltab='emp';
   S.recEv=S.ltab==='recv'?'cv':'pp';
-  var recBtn=isCoord()?'<button data-act="ltab" data-v="rec" aria-pressed="'+(S.ltab==='rec')+'">'+ic('award',18)+'Reconocimientos</button>':'';
+  var recBtn=isCoord()?'<button data-act="ltab" data-v="rec" aria-pressed="'+(S.ltab==='rec')+'">'+ic('award',18)+'Reconocimientos</button><button data-act="ltab" data-v="stu" aria-pressed="'+(S.ltab==='stu')+'">'+ic('mail',18)+'Resultados a practicantes</button>':'';
   var segs='<div class="row"><div class="segs" role="group" aria-label="Tipo de carta"><button data-act="ltab" data-v="emp" aria-pressed="'+(S.ltab==='emp')+'">'+ic('building',18)+'Representantes de empresa</button><button data-act="ltab" data-v="eva" aria-pressed="'+(S.ltab==='eva')+'">'+ic('award',18)+'Evaluadores invitados</button>'+recBtn+'</div></div>';
+  if(S.ltab==='stu')return '<div class="stack">'+segs+viewStuMail()+'</div>';
   if(S.ltab==='rec'||S.ltab==='recv')return '<div class="stack">'+segs+(S.ltab==='recv'?'<div class="notice" style="background:var(--accent-soft);color:var(--ink)">'+ic('info',18)+'<span><b>Evaluación final · Propuesta de mejora empresarial</b> (Introducción a la Empresa, ADM1401). Reconocimientos para las evaluadoras invitadas, con fecha del 4 de diciembre de 2026.</span></div>':'')+viewRecon()+'</div>';
   var ctrl;
   if(S.ltab==='emp'){
@@ -1763,6 +1840,7 @@ async function downloadAll(){
 function signedFor(sid){var bw=byWho(),out=[];EVALS.forEach(function(e){var ev=bw[e.k]&&bw[e.k].evals&&bw[e.k].evals[sid];if(ev&&ev.signedAt)out.push({e:e,ev:ev});});return out;}
 function avgFor(sid){var l=signedFor(sid);if(!l.length)return null;return l.reduce(function(a,x){return a+score(x.ev);},0)/l.length;}
 function reportDoc(s){
+  CORE=coreN();NEV=CORE+1;
   var L=signedFor(s.id),n=L.length,avg=avgFor(s.id),p=letterHead();
   p.push({t:'Reporte de evaluación de Prácticas Profesionales',b:true,sz:15,after:60});
   var nc=L.filter(function(x){return !x.e.guest;}).length,fin=CORE>0&&nc>=CORE,abl=absList();
@@ -2406,6 +2484,7 @@ try{S.alMe=localStorage.getItem('pp-alumno')||'';}catch(e){}
 document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pqbox'))S.pqOpen=t.open;},true);
 
 function render(){
+  CORE=coreN();NEV=CORE+1;
   if((S.tab==='coord'||S.tab==='seguimiento')&&!isCoord())S.tab='programa';
   tabsEl.innerHTML=TABS.filter(function(t){return (t[0]!=='coord'&&t[0]!=='seguimiento')||isCoord();}).map(function(t){var on=S.tab===t[0];return '<button role="tab" id="tab-'+t[0]+'" aria-controls="app" tabindex="'+(on?0:-1)+'" data-t="'+t[0]+'" aria-selected="'+on+'">'+ic(t[2],18)+t[1]+'</button>';}).join('');
   app.setAttribute('aria-labelledby','tab-'+S.tab);
